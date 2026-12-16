@@ -1,0 +1,16 @@
+{
+  "name": "Ripple Run",
+  "short_name": "Ripple Run",
+  "description": "Turn and swap islands to lead Pip through a tropical lagoon.",
+  "lang": "en",
+  "categories": ["games"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0ccce2",
+  "theme_color": "#0ccce2",
+  "icons": [
+    { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}
