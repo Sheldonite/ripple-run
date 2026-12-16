@@ -1161,7 +1161,7 @@ p {
   background: #a5ffffaf;
 }
 .arcade .tile.water.ringTarget:after {
-  content: '↑';
+  content: '←';
   display: grid;
   place-items: center;
   color: white;
@@ -1362,5 +1362,438 @@ p {
   }
   .arcade #instructions {
     font-size: 0.76em;
+  }
+}
+.arcade .tile.water.ringTarget.oldTarget:after {
+  content: '↑';
+}
+#scorebar #stock {
+  display: inline-block;
+  position: relative;
+  width: 1.82em;
+  height: 1.82em;
+  vertical-align: middle;
+  line-height: 1.82em;
+}
+#scorebar #stock .rr-ring {
+  overflow: hidden;
+}
+.arcade #gold {
+  position: relative;
+}
+.arcade #gold:after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 0.15em;
+  background: linear-gradient(to right, #ffed80 var(--time), #00345685 var(--time));
+  border-radius: 1em;
+}
+
+.rr-trail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  fill: none;
+  pointer-events: none;
+}
+.rr-trail .aura {
+  stroke: #ff9600;
+  stroke-width: 37;
+  opacity: 0.94;
+}
+.rr-trail .guide {
+  stroke: #ffdd19;
+  stroke-width: 27;
+}
+.rr-trail .beads {
+  stroke: #fffef4;
+  stroke-width: 9.5;
+  stroke-dasharray: 10 40;
+  stroke-dashoffset: -20;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rr-trail .beads {
+    animation: rr-trail-flow 0.8s linear var(--rr-phase) infinite;
+  }
+  .paused .rr-trail .beads {
+    animation-play-state: paused;
+  }
+}
+@keyframes rr-trail-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -50;
+  }
+}
+
+#game.vs-away {
+  display: none;
+}
+.vs-away.paused ~ #duel * {
+  animation-play-state: paused !important;
+}
+#duel {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 0.72em;
+  font-size: min(4.45vw, 2.22vh, 30px);
+  font-size: min(4.45cqw, 2.22cqh, 30px);
+  color: white;
+  text-shadow: 0 0.09em #06376c;
+}
+.vs-player {
+  display: grid;
+  grid-template: 2.18em 16em / 16em 3.8em;
+  gap: 0.67em 0.85em;
+  --team: linear-gradient(#33d8ff, #008be6 70%);
+  --base: #073e86;
+}
+.vs-player[data-player='2'],
+.vs-pair b:last-of-type {
+  --team: linear-gradient(#ff7b7e, #ed3261 70%);
+  --base: #932049;
+}
+.vs-status {
+  display: flex;
+  grid-column: 1/-1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+  border-radius: 1.5em;
+  background: linear-gradient(#034777, #086994);
+  box-shadow:
+    inset 0 0.15em #02316699,
+    0 0.11em 0.03em #adffff;
+}
+.vs-status strong,
+.vs-pair b {
+  font: inherit;
+  color: white;
+  text-align: center;
+  padding: 0.27em 0.64em 0.32em;
+  background: var(--team);
+  text-shadow: 0 0.09em var(--base);
+  border: 0.13em solid var(--base);
+  border-radius: 1.35em;
+  box-shadow:
+    inset 0 0.1em 0.02em #ffffff8f,
+    0 0.09em var(--base);
+}
+.vs-status strong {
+  font-size: 1.1em;
+  white-space: nowrap;
+}
+.vs-wins {
+  display: flex;
+}
+.vs-wins .gem {
+  width: 1.65em;
+  height: 1.65em;
+  filter: brightness(0.35) saturate(0.4) hue-rotate(150deg) drop-shadow(0 0.07em 0.02em #88ffff99);
+}
+.vs-wins .earned {
+  filter: drop-shadow(0 0.08em 0.05em #002447);
+}
+.vs-quota {
+  font-size: 1.14em;
+  min-width: 5.3em;
+  margin-right: 0.45em;
+  text-align: center;
+  white-space: nowrap;
+}
+.vs-open .vs-quota {
+  color: #fff468;
+}
+.vs-danger .vs-quota {
+  background: #b52744;
+  color: white;
+  border-radius: 1em;
+  text-shadow: 0 0.08em #7a0e3d;
+}
+.vs-board {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#05769d88, #07569488);
+  border-radius: 4%;
+  box-shadow:
+    0 0 0 0.19em #056a92b8,
+    inset 0 0.12em 0.1em #05547dbb,
+    0 0.26em 0.07em #69f7ef;
+}
+.vs-danger .vs-board {
+  box-shadow:
+    0 0 0 0.19em #fc3850,
+    0 0 0.46em 0.22em #fff5a4;
+}
+.vs-board,
+.versus button,
+.versus button * {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+.vs-board .tile,
+.vs-runner,
+.vs-heading,
+.vs-board .vs-sink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25%;
+  height: 25%;
+}
+.vs-board .tile {
+  border-radius: 14%;
+  transform: translate(var(--x), var(--y));
+  outline-offset: -2px;
+}
+.vs-board .vs-sink,
+.vs-runner,
+.vs-heading {
+  z-index: 3;
+  pointer-events: none;
+}
+.vs-runner::before {
+  content: '';
+  position: absolute;
+  left: 24%;
+  bottom: 36%;
+  width: 52%;
+  height: 11%;
+  background: #692f1b66;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+.vs-runner .rr-bird {
+  position: absolute;
+  width: 81%;
+  height: 81%;
+  bottom: 37%;
+  left: 9.5%;
+  filter: drop-shadow(0 0.06em 0.01em #7b341659);
+}
+[data-player='2'] .rr-bird {
+  filter: hue-rotate(-23deg) drop-shadow(0 0.06em 0.01em #7b341659);
+}
+.vs-heading .icon {
+  position: absolute;
+  width: 23%;
+  height: 23%;
+  left: 84%;
+  top: 38.5%;
+  stroke: #c14912;
+  stroke-width: 5;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0.05em 0.04em #7a2b0b);
+}
+.vs-count:not([hidden]) {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #00306259;
+  border-radius: 5%;
+  font-size: 6em;
+  color: #fff284;
+  -webkit-text-stroke: 0.09em #9b420c;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em #973807;
+}
+.vs-buttons,
+.vs-preview,
+.vs-center,
+.vs-goal,
+.vs-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vs-buttons,
+.vs-preview {
+  flex-direction: column;
+}
+.vs-buttons {
+  padding-bottom: 0.12em;
+}
+.vs-preview {
+  gap: 0.18em;
+  background: #064b7cd1;
+  border-radius: 1em;
+  padding: 0.19em 0.32em 0.28em;
+  box-shadow:
+    inset 0 0.1em 0.05em #003866c9,
+    0 0.08em #92ffffe6;
+}
+.vs-next {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.05em;
+  height: 3.05em;
+}
+.vs-buttons .vs-turn {
+  height: 3.36em;
+  width: 3.36em;
+}
+.vs-turn.left .icon {
+  transform: scaleX(-1);
+}
+.vs-buttons .vs-boost {
+  height: 4.4em;
+  width: 4.05em;
+  flex-direction: column;
+  gap: 0.12em;
+  border-radius: 1.23em;
+}
+.vs-boost .icon {
+  height: 1.25em;
+  width: 1.4em;
+}
+.vs-boost span {
+  font-size: 1.09em;
+}
+.vs-boost.active {
+  transform: translateY(0.16em);
+  filter: brightness(1.16);
+}
+.vs-center {
+  width: 100%;
+  height: 3.35em;
+}
+.vs-brand {
+  width: 6.2em;
+}
+.vs-brand .title {
+  position: static;
+  display: block;
+  width: 100%;
+}
+.vs-goal {
+  display: none;
+}
+.vs-clock {
+  height: 2.2em;
+  width: 5.6em;
+  gap: 0.24em;
+  background: linear-gradient(#063968, #0c5e89);
+}
+.vs-clock.low {
+  background: #cb2649;
+}
+.vs-clock span {
+  font-size: 1.35em;
+  font-variant-numeric: tabular-nums;
+}
+.vs-clock .icon {
+  color: #fff578;
+  width: 1.25em;
+  height: 1.25em;
+}
+.vs-center .bubble {
+  width: 2.92em;
+  height: 2.92em;
+}
+.vs-pair {
+  margin: 1em auto;
+  justify-content: space-evenly;
+  font-size: 1.06em;
+  --team: linear-gradient(#33d8ff, #008be6 70%);
+  --base: #073e86;
+}
+.vs-pair b {
+  min-width: 5.5em;
+}
+@media (min-aspect-ratio: 1/1) {
+  #duel {
+    grid-template-columns: 16em 8.1em 16em;
+    gap: 1.05em;
+    font-size: min(2.22vw, 4.03vh, 30px);
+    font-size: min(2.22cqw, 4.03cqh, 30px);
+  }
+  .vs-player {
+    grid-template: 2.18em 16em 3.38em / 16em;
+    gap: 0.76em;
+  }
+  .vs-status strong {
+    font-size: 1em;
+    padding-inline: 0.5em;
+  }
+  .vs-quota {
+    font-size: 1.05em;
+    margin-right: 0.35em;
+  }
+  .vs-buttons,
+  .vs-preview,
+  .vs-buttons .vs-boost {
+    flex-direction: row;
+  }
+  .vs-buttons {
+    align-items: center;
+    padding-bottom: 0;
+  }
+  .vs-preview {
+    width: 5.4em;
+    padding: 0.2em 0.25em 0.2em 0.45em;
+  }
+  .vs-next {
+    width: 2.33em;
+    height: 2.33em;
+  }
+  .vs-buttons .vs-turn {
+    height: 3.08em;
+    width: 3.08em;
+  }
+  .vs-buttons .vs-boost {
+    width: 6.35em;
+    height: 2.93em;
+    gap: 0.26em;
+    border-radius: 2em;
+  }
+  .vs-goal,
+  .vs-center {
+    display: flex;
+    flex-direction: column;
+  }
+  .vs-center {
+    height: 22.8em;
+    justify-content: space-between;
+  }
+  .vs-brand {
+    width: 100%;
+  }
+  .vs-center .bubble {
+    width: 3.2em;
+    height: 3.2em;
+  }
+  #vsHelp {
+    order: 1;
+  }
+  .vs-goal {
+    gap: 0.45em;
+  }
+  .vs-goal strong {
+    font-size: 3.14em;
+    line-height: 1;
+    color: #fff046;
+    transform: rotate(-6deg);
+    -webkit-text-stroke: 0.12em #8f3913;
+    text-shadow: 0 0.12em #8f3913;
+    paint-order: stroke fill;
+  }
+  .vs-goal span {
+    background: #074c81d9;
+    padding: 0.19em 0.69em;
+    border-radius: 1em;
+  }
+  .vs-clock {
+    font-size: 1.25em;
   }
 }

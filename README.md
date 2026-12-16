@@ -2,14 +2,22 @@
 
 [Play Ripple Run on your phone](https://sheldonite.github.io/ripple-run/)
 
-The bird starts walking right away. It circles four tiles in the center while new pieces drop into the water. Plan your first turn before the timer runs out.
+The bird starts walking immediately on a 6 × 6 board. Stage 1 opens with 28 roads in three colors, eight gaps and a 60-second clock. Tap the stage number to pick an unlocked stage and difficulty.
 
-- **Tap a road** to turn it. The arrow button changes the turn direction.
-- **Slide a road** into neighboring water, even while the bird rides on it. A blocked road sends the bird back. If it reaches open water, fill the gap quickly or move the bird’s tile.
-- **Link colors** by walking over two or more roads of the same color in a row. Change color to clear that chain and earn time.
-- **Reach the life ring** after clearing enough roads. Slide the ring into the bird’s path. Hold Boost to speed up.
+1. **Tap to turn** a road. The arrow button changes turn direction. The glowing path shows where the bird can go. Crossings go straight through. Hold **Boost** to speed up.
+2. **Push a line** of roads toward a gap by dragging the first road. You can carry the bird on its own tile. If the bird reaches water, fill the gap or slide it to safety before it falls.
+3. **Link colors** by crossing at least two roads of one color in a row. Change color to clear the chain. A blocked edge sends the bird back and can clear even a single road as the bird leaves. Each road gives up to four seconds, with a maximum of 60 on the clock.
+4. **Catch the ring.** Clear the target to drop the life ring into open water. Slide it into the bird’s path. Watch **Next** for new roads that keep landing while you chase the ring.
 
-Tap the stage number to select a difficulty or replay an unlocked stage. There are ten stages. **Pause → Island puzzles** also opens the earlier 24 puzzles, Rapids and a two-player race.
+On a new Normal run, tap the upper-right coral bend in the center loop once with the arrow set clockwise. When the ring lands, slide it one space left. A fall or timeout costs one heart. **Try again** resets the stage and its target while retaining the run’s score, total clears and best chain. **New run** starts the current stage with three hearts and zero points.
+
+## More ways to play
+
+- [Lessons](https://sheldonite.github.io/ripple-run/?play=learn) give you three guided boards and unlimited retries. Practice chains, row pushes and U-turns.
+- [2P Versus](https://sheldonite.github.io/ripple-run/?play=versus) puts two live 4 × 4 boards on one screen. Rotate the phone for side-by-side play. Each player needs ten clears to release their ring. Reach it first or stay dry when your opponent falls. After 60 seconds, the player with more clears wins. Replay a tie. The first player to win twice takes the match.
+- [Island puzzles](https://sheldonite.github.io/ripple-run/?play=islands) include the original 24 puzzles, Rapids and a pass-and-play race.
+
+**Pause** opens these modes from the arcade. Each keeps its own progress. If you played an earlier version, reopen the game online and reload once to pick up the update. Your saved board stays in place. Choose **Pause → New run** to begin the updated layout.
 
 ## Offline play and saves
 
