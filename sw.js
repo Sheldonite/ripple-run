@@ -1,11 +1,11 @@
-const revision = '929c88d0a4236bbe'
+const revision = 'e563a9a82780f66b'
 const files = {
-  "game.css": "sha256-HK+S6N9epM2w2tBZ1sWHOe7wBZDMGCmYETSTBLGPAFI=",
-  "game.js": "sha256-+CZ10IKB8ZjUK/oxmCrU+z8K6JGEOFYeBNd/XD4zZB8=",
-  "icon-192.png": "sha256-PYJ+yBvqDZIt0XCKx/LIS45l3W45erEyG4XciSrl5oY=",
-  "icon-512.png": "sha256-CWZ2KUC56RV1hKmkJCbN5XFwsomUA2gJS2971c4SJXs=",
+  "game.css": "sha256-3nxtfDpQ1ZmpdsxwfSiKWkzHiijPk2t/5i26ycSweOM=",
+  "game.js": "sha256-ucMDNHvxcXEJV8j01JEugw2lyTckvQVLcB3fsr2qY2I=",
+  "icon-192.png": "sha256-uqmLsb2o+8srgoC0sVb7eRS7XxQ1xDAIRw3uVAvGLVI=",
+  "icon-512.png": "sha256-kmrg+DLnez5Mgb4NRirwIVYWCQpFVB6Re58+i/TO4Hc=",
   "index.html": "sha256-OTiiHbfPV9HsEqXBt9CNs4xEaHtLj1UFKA4Yv8Q0Sl0=",
-  "manifest.webmanifest": "sha256-QkkSIHOe8f0nQQd6RiigG2L1IAnDSSdeMyBaoV+IiHk=",
+  "manifest.webmanifest": "sha256-LqDYLwA/BbFUKSR8hpG3wgOZamdQYnSxukqAofzjeEs=",
   "media/fredoka-license.txt": "sha256-m71PXxB4ldWiE1ebc4IfrdBRBSQc9DYOhgUBmfz9YDQ=",
   "media/fredoka.woff2": "sha256-7mG0isq0L8/uThw5iwO7rn4J0b6EcXecRAqX3IURjBY=",
   "media/islands.webp": "sha256-1W/O7f+xwKSx1Weo4PsgRbJInZdcMSbZeXCP+LDqObY=",
@@ -14,7 +14,8 @@ const files = {
   "media/logo.webp": "sha256-U1EfkaYyYlVq692THRlq9gJLSTKNNCc/c0Q+AF0ratw=",
   "media/nunito-license.txt": "sha256-QJkb+gKsYgquFtxSfzxHdlol5D8nDUwwHuarZjqNkBU=",
   "media/nunito.woff2": "sha256-nKMvXYM0V5OHNhCWlEKG30UScqVXuwm9kGJUpiOrqZ4=",
-  "media/otter.webp": "sha256-4a334DRW1eA1GwJSG0dtwxvs/P00zM+ugs7+vRXBxpE="
+  "media/otter.webp": "sha256-4a334DRW1eA1GwJSG0dtwxvs/P00zM+ugs7+vRXBxpE=",
+  "media/rafts.webp": "sha256-0HvsCxluWTHwA5ltsfCF3s9qEgDPxuEs/YGfrQXBwG4="
 }
 
 const scope = self.registration.scope

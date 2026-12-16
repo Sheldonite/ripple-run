@@ -1,7 +1,7 @@
 {
   "name": "Ripple Run",
   "short_name": "Ripple Run",
-  "description": "Turn and swap islands to lead Pip through a tropical lagoon.",
+  "description": "Keep a songbird above water as new roads drop in. Slide and turn tiles, match colors and reach the life ring.",
   "lang": "en",
   "categories": ["games"],
   "start_url": "./",

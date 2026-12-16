@@ -958,3 +958,409 @@ p {
     transition: none !important;
   }
 }
+
+.rr-bird,
+.rr-ring {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.arcade #pip > .rr-bird {
+  position: absolute;
+  left: 5%;
+  bottom: 36%;
+  width: 90%;
+  height: 90%;
+  filter: drop-shadow(0 0.08em 0.02em #57210e55);
+}
+.arcade .tile > .rr-ring {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+
+.rr-bird-step {
+  transform-origin: 50% 95%;
+  animation: rr-bird-idle 1.65s ease-in-out infinite;
+}
+.rr-bird-eyes {
+  transform-origin: 68% 36%;
+  animation: rr-bird-blink 4.8s linear infinite;
+}
+.rr-bird-ribbons {
+  transform-origin: 30% 60%;
+  animation: rr-bird-stream 1.3s ease-in-out infinite alternate;
+}
+.walk .rr-bird-step {
+  animation: rr-bird-hop 0.25s ease-in-out infinite;
+}
+.walk .rr-bird-ribbons {
+  animation-duration: 0.22s;
+}
+.walk .rr-bird-wing {
+  transform-origin: 40% 64%;
+  animation: rr-bird-flap 0.5s ease-in-out infinite;
+}
+.walk .rr-bird-foot {
+  transform-origin: 37% 84%;
+  animation: rr-bird-stride 0.5s linear infinite;
+}
+.walk .rr-bird-far {
+  transform-origin: 59% 84%;
+  animation-delay: -0.25s;
+}
+.rr-ring-bob {
+  transform-origin: 50% 50%;
+  animation: rr-ring-float 2.15s ease-in-out infinite;
+}
+.rr-ring-shine {
+  transform-origin: 83% 17%;
+  animation: rr-ring-glint 2.15s ease-in-out infinite;
+}
+.paused .rr-bird *,
+.paused .rr-ring * {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rr-bird *,
+  .rr-ring * {
+    animation: none !important;
+  }
+}
+
+@keyframes rr-bird-idle {
+  50% {
+    transform: scale(1.015, 0.966);
+  }
+}
+@keyframes rr-bird-blink {
+  0%,
+  39%,
+  43%,
+  87%,
+  91%,
+  100% {
+    transform: scaleY(1);
+  }
+  41%,
+  89% {
+    transform: scaleY(0.11);
+  }
+}
+@keyframes rr-bird-stream {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes rr-bird-hop {
+  0%,
+  100% {
+    transform: rotate(2deg) scale(1.02, 0.97);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-2deg);
+  }
+}
+@keyframes rr-bird-flap {
+  0%,
+  100% {
+    transform: rotate(29deg);
+  }
+  50% {
+    transform: rotate(-23deg);
+  }
+}
+@keyframes rr-bird-stride {
+  0%,
+  100% {
+    transform: translate(6%, -2%) rotate(-18deg);
+  }
+  25% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6%, -1%) rotate(17deg);
+  }
+  75% {
+    transform: translate(0, -6%) rotate(4deg);
+  }
+}
+@keyframes rr-ring-float {
+  0%,
+  100% {
+    transform: rotate(-3deg) translateY(2%);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-3%);
+  }
+}
+@keyframes rr-ring-glint {
+  0%,
+  55%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+  29% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.arcade #playfield {
+  width: 98%;
+  aspect-ratio: 1;
+  --cell: 16.6666667%;
+  margin: 0.14em 0;
+}
+.arcade #playfield:before {
+  content: '';
+  position: absolute;
+  inset: -1%;
+  border-radius: 5%;
+  background: linear-gradient(#0571986b, #0668a36b);
+  box-shadow:
+    inset 0 0.13em 0.16em #035e8a80,
+    0 0.09em 0.07em #69f7ef;
+}
+.arcade #board,
+.arcade #effects {
+  inset: 0;
+}
+.arcade #board {
+  filter: none;
+}
+.arcade .tile {
+  transition: none;
+}
+.arcade .tile.water {
+  cursor: default;
+}
+.arcade .tile.water:before {
+  content: '';
+  position: absolute;
+  inset: 3%;
+  border-radius: 15%;
+  border: 1.5px dashed #c6ffff8f;
+  background: #0080a52a;
+}
+.arcade .tile.water:after {
+  content: '';
+  position: absolute;
+  width: 9%;
+  height: 9%;
+  bottom: 45.5%;
+  left: 45.5%;
+  border-radius: 50%;
+  background: #a5ffffaf;
+}
+.arcade .tile.water.ringTarget:after {
+  content: '↑';
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #0581af9f;
+  left: 13%;
+  bottom: 13%;
+  width: 74%;
+  height: 74%;
+  border: 0.1em dashed white;
+  box-sizing: border-box;
+  font:
+    900 1.3em Nunito,
+    sans-serif;
+  animation: blink 0.55s infinite alternate;
+}
+.arcade .tile.urgent:before {
+  background: #fa5a32a8;
+  border: 0.2em solid #fff7c8;
+  animation: blink 0.35s infinite alternate;
+}
+.raft {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-image: url(media/rafts.webp);
+  background-repeat: no-repeat;
+  background-size: 400% 700%;
+  pointer-events: none;
+  filter: drop-shadow(0 0.09em 0.015em #014d7a77);
+}
+.arcade .tile:is(.linked, .held, .teach):after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 1%;
+  border: 0.155em solid #fffcde;
+  border-radius: 16%;
+  box-shadow:
+    inset 0 0 0 0.075em #ffa600,
+    0 0 0 0.08em #fcb107,
+    0 0 0.38em 0.08em #ffed90;
+  pointer-events: none;
+}
+.arcade .tile:is(.linked, .held, .teach) {
+  z-index: 2;
+}
+.arcade .tile.teach:after {
+  animation: blink 0.6s infinite alternate;
+}
+.arcade .tile.held {
+  transform: translate(var(--x), var(--y)) scale(1.07) !important;
+}
+.arcade .tile.exit {
+  background: radial-gradient(ellipse at 50% 50%, #ffe100c7, #ffe37d47 58%, transparent 73%);
+}
+.arcade .sinking {
+  inset: auto;
+  width: var(--cell);
+  height: var(--cell);
+}
+#heading {
+  position: absolute;
+  font-size: 0.77em;
+  filter: drop-shadow(0 1px 1px #663500);
+  color: #fff;
+}
+#heading .icon {
+  stroke: #cd5c0a;
+  stroke-width: 4;
+  paint-order: stroke fill;
+}
+.arcade .bonus {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.17em #af4608;
+  paint-order: stroke fill;
+  text-shadow: 0 0.12em #973807;
+  animation: points 1s ease-out both;
+}
+@keyframes points {
+  0% {
+    transform: translate(-50%, -30%) scale(0.5);
+  }
+  30% {
+    transform: translate(-50%, -100%) scale(1.23);
+  }
+  100% {
+    transform: translate(-50%, -220%);
+    opacity: 0.3;
+  }
+}
+#scorebar {
+  width: 97%;
+  border-radius: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #075582dc;
+  box-shadow:
+    inset 0 0.14em 0.01em #00325655,
+    0 0.09em #adffffb0;
+  font-size: 0.87em;
+  min-height: 2.04em;
+  text-shadow: 0 0.07em #093270;
+}
+#scorebar span {
+  flex: 1;
+  text-align: center;
+}
+#scorebar b {
+  color: #fff08f;
+}
+#scorebar #quota {
+  flex: 1.1;
+  line-height: 1.5em;
+  font-size: 1.15em;
+  border-left: 1px solid #ffffff55;
+  border-right: 1px solid #ffffff55;
+}
+#quota.ready {
+  color: #ffec5a;
+}
+.arcade #gold .icon {
+  color: #fff4af;
+}
+.arcade #gold.low {
+  background: #ed3054;
+}
+.arcade #run span {
+  font-size: 1.34em;
+}
+.arcade #run {
+  touch-action: none;
+  gap: 0.3em;
+}
+.arcade #run.active {
+  transform: translateY(0.14em);
+  filter: brightness(1.2);
+}
+.arcade #undo .icon {
+  width: 49%;
+  height: 49%;
+}
+.arcade #undo.ccw .icon {
+  transform: scaleX(-1);
+}
+.arcade #hint .icon {
+  width: 58%;
+  height: 58%;
+  stroke-width: 2.7px;
+}
+.arcade #instructions {
+  font-size: 0.87em;
+}
+.arcade #instructions.danger {
+  background: #af2540;
+  color: white;
+  padding: 0.1em 0.54em;
+  border-radius: 1em;
+  text-shadow: none;
+}
+.arcade footer {
+  gap: 0.47em;
+}
+.speed .minor {
+  font-size: 0.88em;
+}
+.speed [aria-pressed='true'] {
+  background: #007ac1;
+  border-color: #024979;
+  color: white;
+}
+.pondgrid {
+  grid-template-columns: repeat(5, 1fr);
+}
+@media (min-aspect-ratio: 13/10) and (max-height: 580px) {
+  .arcade#game {
+    grid-template-rows: 32% 17% 12% 39%;
+  }
+  .arcade #playfield {
+    grid-row: 1/5;
+    grid-column: 2;
+    width: 94%;
+    margin: 0;
+  }
+  .arcade #scorebar {
+    grid-row: 3;
+    grid-column: 1;
+    font-size: 0.68em;
+  }
+  .arcade footer {
+    grid-row: 4;
+    grid-column: 1;
+  }
+  .arcade #instructions {
+    font-size: 0.76em;
+  }
+}

@@ -2,9 +2,14 @@
 
 [Play Ripple Run on your phone](https://sheldonite.github.io/ripple-run/)
 
-Guide Pip the otter through 24 island puzzles. Tap to rotate an island or drag it onto another to swap them. Run through all three stars to reach the red flag.
+The bird starts walking right away. It circles four tiles in the center while new pieces drop into the water. Plan your first turn before the timer runs out.
 
-Open the level grid to try Rapids or a two-player race on one device.
+- **Tap a road** to turn it. The arrow button changes the turn direction.
+- **Slide a road** into neighboring water, even while the bird rides on it. A blocked road sends the bird back. If it reaches open water, fill the gap quickly or move the bird’s tile.
+- **Link colors** by walking over two or more roads of the same color in a row. Change color to clear that chain and earn time.
+- **Reach the life ring** after clearing enough roads. Slide the ring into the bird’s path. Hold Boost to speed up.
+
+Tap the stage number to select a difficulty or replay an unlocked stage. There are ten stages. **Pause → Island puzzles** also opens the earlier 24 puzzles, Rapids and a two-player race.
 
 ## Offline play and saves
 
