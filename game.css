@@ -1797,3 +1797,245 @@ p {
     font-size: 1.25em;
   }
 }
+
+.cup {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  filter: drop-shadow(0 0.08em 0 #6d330736);
+}
+#scoreButton {
+  flex: 1;
+  align-self: stretch;
+  gap: 0.26em;
+  border-radius: 1em 0 0 1em;
+  text-shadow: 0 0.07em #093270;
+  background: linear-gradient(105deg, #05467950, #0087c5aa);
+}
+#scoreButton:active {
+  background: #0885b4;
+}
+#scoreButton .cup {
+  width: 1.4em;
+  height: 1.4em;
+}
+#scoreButton:after {
+  content: '›';
+  color: #98ecff;
+  font-size: 1.15em;
+}
+.record-link {
+  text-align: left;
+  width: 96%;
+  border-radius: 1em;
+  margin: 0.77em auto 0.45em;
+  padding: 0.44em 0.72em;
+  line-height: 1.12;
+  color: #083966;
+  background: linear-gradient(110deg, #fff5bc, #ffe495);
+  border: 0.11em solid #f8bc43;
+  box-shadow:
+    inset 0 0.12em #fffbd4,
+    0 0.11em #cb7423;
+  gap: 0.54em;
+}
+.record-link .cup {
+  width: 2.02em;
+  height: 2.02em;
+}
+.record-link b {
+  margin-left: auto;
+  font-size: 1.48em;
+  color: #94510d;
+}
+.record-link small {
+  display: block;
+  margin-top: 0.22em;
+  color: #884716;
+  font:
+    900 0.78em/1.19 Nunito,
+    sans-serif;
+}
+.record-link:active {
+  transform: translateY(0.09em);
+}
+.finish-time {
+  margin: 0.52em 0;
+  color: #007960;
+  font-size: 0.85em;
+}
+.records {
+  margin-top: 0.94em;
+}
+.record-switch {
+  display: flex;
+  gap: 0.22em;
+  margin: 0.42em 0;
+  align-items: center;
+  padding: 0.21em;
+  color: #025989;
+  border-radius: 0.94em;
+  background: #d6f4f6;
+  box-shadow: inset 0 0.11em #7dcedf;
+}
+.record-switch button {
+  min-width: 0;
+  flex: 1;
+  min-height: 2.49em;
+  font-size: 0.92em;
+  border-radius: 0.85em;
+}
+.record-switch button[aria-pressed='true'] {
+  background: linear-gradient(#0797ce, #0066b0);
+  color: white;
+  box-shadow: 0 0.09em #064272;
+  text-shadow: 0 0.06em #064272;
+}
+.record-switch + .record-switch {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  font-size: 0.91em;
+}
+.record-switch + .record-switch button[aria-pressed='true'] {
+  background: #ffe59a;
+  color: #793703;
+  box-shadow: inset 0 0 0 0.12em #f4b532;
+  text-shadow: none;
+}
+.record-hero {
+  position: relative;
+  display: flex;
+  text-align: left;
+  background: linear-gradient(120deg, #054787, #007eb1);
+  color: white;
+  border-radius: 1.05em;
+  padding: 0.74em 0.92em;
+  gap: 0.83em;
+  align-items: center;
+  margin: 0.65em 0 0.78em;
+  box-shadow: inset 0 -0.16em #02477e;
+  overflow: hidden;
+}
+.record-hero .cup {
+  width: 3.8em;
+  height: 3.8em;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 0.13em #003a6e);
+}
+.record-hero strong,
+.record-hero small,
+.record-hero span {
+  display: block;
+}
+.record-hero strong {
+  font-size: 1.8em;
+  color: #ffed8b;
+  text-shadow: 0 0.07em #522b32;
+  line-height: 1.13;
+}
+.record-hero span {
+  font:
+    900 0.76em Nunito,
+    sans-serif;
+}
+.record-hero small {
+  font-size: 0.86em;
+  color: #b7f7ff;
+}
+.records-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 0.88em;
+  overflow: hidden;
+  background: #fffffc;
+  border: 1.5px solid #b9e1e2;
+}
+.record-row {
+  padding: 0.67em 0.5em;
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  text-align: left;
+  line-height: 1.23;
+}
+.record-row + .record-row {
+  border-top: 1px solid #c7e4e7;
+}
+.rank {
+  display: grid;
+  place-items: center;
+  width: 1.99em;
+  height: 1.99em;
+  flex: none;
+  color: #07538a;
+  background: #dbf4fc;
+  border-radius: 50%;
+}
+.records-list[aria-label='Top 10 runs'] li:first-child .rank {
+  background: #ffd654;
+  color: #743a0a;
+  box-shadow: inset 0 -0.14em #f7a320;
+}
+.records-list[aria-label='Top 10 runs'] li:nth-child(2) .rank {
+  background: #dde6f4;
+  color: #334c68;
+  box-shadow: inset 0 -0.14em #99b2c8;
+}
+.records-list[aria-label='Top 10 runs'] li:nth-child(3) .rank {
+  background: #ffc499;
+  color: #74320f;
+  box-shadow: inset 0 -0.14em #ee884d;
+}
+.record-row small {
+  display: block;
+  color: #466179;
+  font:
+    900 0.81em/1.38 Nunito,
+    sans-serif;
+}
+.record-num {
+  text-align: right;
+  margin-left: auto;
+  color: #005992;
+  overflow-wrap: anywhere;
+}
+.record-num em {
+  display: inline-block;
+  color: #006658;
+  font-size: 0.77em;
+  font-style: normal;
+  margin-right: 0.41em;
+}
+.this-run {
+  background: #d7fcf1;
+}
+#panel:has(.records) h1 {
+  font-size: 1.52em;
+}
+#panel:has(.records) {
+  padding-inline: 0.95em;
+}
+.records .note {
+  margin: 0.77em 0;
+}
+.records [data-do='recordsBack'] {
+  width: 100%;
+  background: #d5f7f2;
+  border: 0.11em solid #81dade;
+  border-radius: 1em;
+}
+@media (max-width: 370px) {
+  .record-row {
+    font-size: 0.82em;
+  }
+  .record-num em {
+    display: block;
+  }
+  #scoreButton {
+    gap: 0.14em;
+  }
+}

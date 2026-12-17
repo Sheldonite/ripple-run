@@ -19,9 +19,21 @@ On a new Normal run, tap the upper-right coral bend in the center loop once with
 
 **Pause** opens these modes from the arcade. Each keeps its own progress. If you played an earlier version, reopen the game online and reload once to pick up the update. Your saved board stays in place. Choose **Pause → New run** to begin the updated layout.
 
+## Personal leaderboard
+
+Tap the trophy beside your score or choose **Pause → Leaderboard**. Checking records freezes the clock. Close the leaderboard to return to the screen you came from.
+
+- **Scores** shows your top ten runs overall or on Easy, Normal or Hard. Your current run appears as soon as you score. Retries and later stages update the same entry. Starting a new run keeps the old score. Earlier runs win a tie.
+- **Times** shows your fastest finish for each arcade stage by difficulty. Hold Boost to chase a faster time. Pauses don't count.
+- **Islands** lists the fewest moves for each puzzle you've cleared and your longest Rapids streak.
+
+Results show how much you improved or how close you are to your best. Lessons and two-player matches stay separate from your solo scores. An earlier high score with no recorded date or difficulty appears in the overall list.
+
+Records stay on this device and work offline. Use **Pause → Save & backup** to keep a separate copy of scores, progress and settings. Restoring a backup replaces the current save. Your browser and home-screen app may use separate storage. If so, copy the save between them.
+
 ## Offline play and saves
 
-Open the game online once. Open Pause and wait for **Ready offline**. Add it to your home screen for easy access. If your phone opens the home screen app in its own browser storage, launch it once online too.
+Add the game to your home screen while online. Launch it from the icon and wait for **Ready offline** in Pause or the leaderboard before disconnecting.
 
 The game automatically saves progress, unfinished boards and settings in this browser. A run resumes paused, so you can get your bearings. Clearing site data will erase local saves. Use **Pause → Save & backup** to keep a copy or transfer it to another device.
 
