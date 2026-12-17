@@ -23,7 +23,7 @@ On a new Normal run, tap the upper-right coral bend in the center loop once with
 
 Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 35 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
 
-In **Automatic**, the bird arcade and lessons play *Pepper Pier Parade*, Versus plays *Tidepool Rally*, and the island puzzles play *Lily Pad Express*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
+In **Automatic**, the bird arcade and lessons play *Skipjack Shuffle*, Versus plays *Buoy Blitz*, and the island puzzles play *Lantern Cove*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
 
 ## Personal leaderboard
 
@@ -43,4 +43,4 @@ Add the game to your home screen while online. Launch it from the icon and wait 
 
 The game automatically saves progress, unfinished boards and settings in this browser. A run resumes paused, so you can get your bearings. Clearing site data will erase local saves. Use **Pause → Save & backup** to keep a copy or transfer it to another device.
 
-This repository contains the ready-to-play web build. The game uses local artwork, original synthesized sound effects and three instrumental arrangements developed with Suno. Font licenses are included in the media folder.
+This repository contains the ready-to-play web build. The game uses local artwork, original synthesized sound effects and three original instrumental scores composed in code. Font licenses are included in the media folder.
