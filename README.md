@@ -42,11 +42,11 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 - **VS Mode** puts two 4 × 4 boards on one phone. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
-**Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines. Turn it off for smooth artwork.
+**Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and gives every pop-up the look of an old console menu. Turn it off for smooth artwork.
 
-## Sound studio
+## Sound test
 
-Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 42 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
+Tap **Pause → Sound test** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 42 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
 
 In **Automatic**, Clear Mode and the lessons play *Skipjack Shuffle*, Versus plays *Buoy Blitz*, and the island puzzles play *Lantern Cove*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
 
