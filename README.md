@@ -42,7 +42,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 - **VS Mode** puts two 4 × 4 boards on one phone. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
-**Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and gives every pop-up the look of an old console menu. Turn it off for smooth artwork.
+**Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and dresses the score bar, buttons and menus like an old console, with arcade lettering. Turn it off for smooth artwork.
 
 ## Sound test
 
