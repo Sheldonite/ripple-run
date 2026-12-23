@@ -1,11 +1,11 @@
-const revision = '60b756c70ca66f17'
+const revision = 'bbd2cde2f3011740'
 const files = {
-  "game.css": "sha256-xJpEp9rS42GY2NjO3yd6BYCp+VGZEzg2ipROlB/Jeyk=",
-  "game.js": "sha256-EzYCWzOLJ/c/OrR/eg3MmWmhUT+nl201TDt2dCtKE8c=",
-  "icon-180.png": "sha256-scstPWHlrb3iVxPUMMNnj+sEwP3jKc8rBm+MgIu94zM=",
-  "icon-192.png": "sha256-RawMtPu3IvAGDusUUt7LSCr7AMtm1IUKNOS+diq6lCo=",
-  "icon-512.png": "sha256-J21TynHLHmDkYn30V6TGVcl1xw2LN3R0SZAm3RDP7gc=",
-  "icon-maskable.png": "sha256-ZVb5T4dw6Es18raOmDUryznezUydFkOaPvEdtohTFQY=",
+  "game.css": "sha256-lOMV95biESDpYBewbd47M+UvHSd4HyKZxfJgbq4P++w=",
+  "game.js": "sha256-annErS9M4ibJ3um8TblUMUZ3ZyOUUXaNy/YvvhwvsE4=",
+  "icon-180.png": "sha256-Gi/AtQQNuwqYK/64Qc68DPqt/i4ONLtqscG1WmrFRtE=",
+  "icon-192.png": "sha256-FuI16wKJsrKCI+cxeYnts2OEYFCat20IFZ+uYHVTH7Y=",
+  "icon-512.png": "sha256-2oKin85pXlfjHLAG5ARKfb8vrIV8wNlY65odiGCmtuM=",
+  "icon-maskable.png": "sha256-bWXgf9lsRBmOdOm1Y6XU1c4nKj2zp/lZdvJZiqKoFUA=",
   "index.html": "sha256-Mg2EPws+rCyNSMSIiuj8DBb3K42s8OhnEDjnlhZPjyk=",
   "manifest.webmanifest": "sha256-vWQ8NJKEjIbWrM8u4UJflwRJoReut6SKuHo6BbOMsO4=",
   "media/fredoka-license.txt": "sha256-m71PXxB4ldWiE1ebc4IfrdBRBSQc9DYOhgUBmfz9YDQ=",
@@ -19,7 +19,7 @@ const files = {
   "media/otter.webp": "sha256-4a334DRW1eA1GwJSG0dtwxvs/P00zM+ugs7+vRXBxpE=",
   "media/rafts-retro.webp": "sha256-HiV8teZjlVtfYHkpT1MLxlqyuTvyh547Imzj1SI+0mU=",
   "media/rafts.webp": "sha256-aekrfebkHlL5HoCRVgVQi/004zv1JOUSZogvj/x/0hU=",
-  "media/sprites.webp": "sha256-kDD0XgAJ3G9LHFFcww5xq568ZY+9SAT8utx5XxoEKpQ="
+  "media/sprites.webp": "sha256-fdwMhQ/PvTpmWcMfDBZeaBPSve0wkPEyt6v6mfMUaC0="
 }
 
 const scope = self.registration.scope

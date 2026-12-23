@@ -1219,6 +1219,7 @@ p {
   pointer-events: none;
 }
 
+/* The birds are drawn on canvases. See rig.js, moves.js and stage.js. */
 .rr-bird,
 .rr-ring {
   display: block;
@@ -1227,50 +1228,29 @@ p {
   height: 100%;
   overflow: visible;
 }
-.arcade #pip > .rr-bird {
+.actor {
+  position: relative;
+}
+.actor canvas {
   position: absolute;
-  left: 5%;
-  bottom: 36%;
-  width: 90%;
-  height: 90%;
-  filter: drop-shadow(0 0.08em 0.02em #57210e55);
+  left: -40%;
+  top: -40%;
+  width: 180%;
+  height: 180%;
+}
+.stage {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+}
+.stage.pixel {
+  image-rendering: pixelated;
 }
 .arcade .tile > .rr-ring {
   position: absolute;
   inset: 6%;
   width: 88%;
   height: 88%;
-}
-
-.rr-bird-step {
-  transform-origin: 50% 95%;
-  animation: rr-bird-idle 1.65s ease-in-out infinite;
-}
-.rr-bird-eyes {
-  transform-origin: 68% 36%;
-  animation: rr-bird-blink 4.8s linear infinite;
-}
-.rr-bird-ribbons {
-  transform-origin: 30% 60%;
-  animation: rr-bird-stream 1.3s ease-in-out infinite alternate;
-}
-.walk .rr-bird-step {
-  animation: rr-bird-hop 0.25s ease-in-out infinite;
-}
-.walk .rr-bird-ribbons {
-  animation-duration: 0.22s;
-}
-.walk .rr-bird-wing {
-  transform-origin: 40% 64%;
-  animation: rr-bird-flap 0.5s ease-in-out infinite;
-}
-.walk .rr-bird-foot {
-  transform-origin: 37% 84%;
-  animation: rr-bird-stride 0.5s linear infinite;
-}
-.walk .rr-bird-far {
-  transform-origin: 59% 84%;
-  animation-delay: -0.25s;
 }
 .rr-ring-bob {
   transform-origin: 50% 50%;
@@ -1280,190 +1260,16 @@ p {
   transform-origin: 83% 17%;
   animation: rr-ring-glint 2.15s ease-in-out infinite;
 }
-.paused .rr-bird *,
 .paused .rr-ring * {
   animation-play-state: paused;
 }
-/* Poses: in the shell, cheering, teetering, sprinting and swimming. */
-.rr-egg {
+#pip:before,
+.vs-runner::before {
   display: none;
-  position: absolute;
-  left: 5%;
-  bottom: 34%;
-  width: 90%;
-  height: 90%;
-  overflow: visible;
-}
-.egg .rr-egg,
-.hatched .rr-egg {
-  display: block;
-}
-.egg > .rr-egg {
-  transform-origin: 50% 92%;
-  animation: rr-egg-wobble 0.36s ease-in-out infinite alternate;
-}
-.egg > .rr-bird {
-  visibility: hidden;
-}
-.hatched .rr-egg-top {
-  animation: rr-shell-top 0.55s ease-out both;
-}
-.hatched .rr-egg-base {
-  animation: rr-shell-base 0.55s ease-in both;
-}
-@keyframes rr-egg-wobble {
-  from {
-    transform: rotate(-9deg);
-  }
-  to {
-    transform: rotate(9deg);
-  }
-}
-@keyframes rr-shell-top {
-  to {
-    transform: translate(26px, -88px) rotate(80deg);
-    opacity: 0;
-  }
-}
-@keyframes rr-shell-base {
-  to {
-    transform: translateY(26px) scale(1.15, 0.6);
-    opacity: 0;
-  }
-}
-.cheer .rr-bird-step {
-  animation: rr-bird-cheer 0.42s ease-in-out infinite alternate;
-}
-.cheer .rr-bird-wing,
-.panic .rr-bird-wing,
-.swim .rr-bird-wing {
-  transform-origin: 40% 64%;
-  animation: rr-bird-flap 0.16s ease-in-out infinite;
-}
-@keyframes rr-bird-cheer {
-  to {
-    transform: translateY(-20%) rotate(6deg);
-  }
-}
-.panic .rr-bird-step {
-  animation: rr-bird-teeter 0.19s ease-in-out infinite alternate;
-}
-.panic .rr-bird-eyes {
-  animation: none;
-  transform: scale(1.2);
-}
-@keyframes rr-bird-teeter {
-  from {
-    transform: rotate(-13deg) translateY(-3%);
-  }
-  to {
-    transform: rotate(13deg);
-  }
-}
-.walk.fast .rr-bird-step,
-.sprint .rr-bird-step {
-  animation-duration: 0.13s;
-}
-.walk.fast .rr-bird-foot,
-.sprint .rr-bird-foot {
-  animation-duration: 0.24s;
-}
-.sprint .rr-bird {
-  filter: hue-rotate(-24deg) saturate(1.3) !important;
-}
-.swim .rr-bird-foot {
-  visibility: hidden;
-}
-.swim > .rr-bird {
-  clip-path: inset(-30% -30% 24% -30%);
-  animation: rr-bird-swim 0.8s ease-in-out infinite alternate;
-}
-.swim .rr-bird-step {
-  animation: rr-bird-teeter 0.28s ease-in-out infinite alternate;
-}
-@keyframes rr-bird-swim {
-  from {
-    transform: translateY(20%) rotate(-5deg);
-  }
-  to {
-    transform: translateY(40%) rotate(5deg);
-  }
-}
-#pip.swim:before,
-#pip.egg:before {
-  background: #ffffff8c;
-}
-.arcade #pip {
-  z-index: 5;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hatched .rr-egg {
-    display: none;
-  }
-  .rr-bird *,
   .rr-ring * {
     animation: none !important;
-  }
-}
-
-@keyframes rr-bird-idle {
-  50% {
-    transform: scale(1.015, 0.966);
-  }
-}
-@keyframes rr-bird-blink {
-  0%,
-  39%,
-  43%,
-  87%,
-  91%,
-  100% {
-    transform: scaleY(1);
-  }
-  41%,
-  89% {
-    transform: scaleY(0.11);
-  }
-}
-@keyframes rr-bird-stream {
-  from {
-    transform: rotate(-6deg);
-  }
-  to {
-    transform: rotate(13deg);
-  }
-}
-@keyframes rr-bird-hop {
-  0%,
-  100% {
-    transform: rotate(2deg) scale(1.02, 0.97);
-  }
-  50% {
-    transform: translateY(-5%) rotate(-2deg);
-  }
-}
-@keyframes rr-bird-flap {
-  0%,
-  100% {
-    transform: rotate(29deg);
-  }
-  50% {
-    transform: rotate(-23deg);
-  }
-}
-@keyframes rr-bird-stride {
-  0%,
-  100% {
-    transform: translate(6%, -2%) rotate(-18deg);
-  }
-  25% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-6%, -1%) rotate(17deg);
-  }
-  75% {
-    transform: translate(0, -6%) rotate(4deg);
   }
 }
 @keyframes rr-ring-float {
@@ -2328,13 +2134,13 @@ p {
 }
 .vs-count:not([hidden]) {
   display: grid;
-  place-items: center;
+  place-items: end center;
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: #00306259;
   border-radius: 5%;
-  font-size: 6em;
+  font-size: 4.2em;
+  line-height: 1.15;
   color: #fff284;
   -webkit-text-stroke: 0.09em #9b420c;
   paint-order: stroke fill;
@@ -3091,18 +2897,21 @@ p {
 }
 .card .art i {
   position: relative;
-  width: 5em;
-  height: 5em;
+  width: 3.9em;
+  height: 3.9em;
+  z-index: 1;
+  margin-bottom: 0.35em;
   flex: none;
+}
+.card .art i + i:not(.under) {
+  margin-left: -0.55em;
 }
 .card .art .under {
   position: absolute;
-  width: 6.4em;
-  height: 6.4em;
-  bottom: -2.9em;
-}
-.card .art .flip {
-  margin-left: -1.2em;
+  z-index: 0;
+  width: 5.2em;
+  height: 5.2em;
+  bottom: -0.15em;
 }
 .card .flip svg {
   transform: scaleX(-1);
@@ -3173,56 +2982,57 @@ p {
   text-underline-offset: 0.2em;
 }
 
-/* Cartoons */
+/* Cartoons fill the whole screen, with the story along the bottom. */
 #screen.film {
-  background: #180f1e;
-  justify-content: center;
-  text-shadow: none;
-  gap: 1.2em;
-}
-.frame {
-  width: min(100%, 118vh);
-  max-width: 40em;
-  aspect-ratio: 320/200;
-  max-height: 62vh;
+  padding: 0;
+  background: #0b0820;
   overflow: hidden;
-  border-radius: 0.5em;
-  border: 0.3em solid #fff6df;
-  background: #fff6df;
+  touch-action: manipulation;
 }
-.shot {
+.theater,
+.theater:after {
+  position: absolute;
+  inset: 0;
+}
+.theater:after {
+  content: '';
+  opacity: var(--shade, 0.6);
+  background: radial-gradient(farthest-corner at 50% 46%, #0a061800 40%, #0a0618d0 106%);
+}
+.reel {
   display: block;
   width: 100%;
   height: 100%;
-  animation: camera 4.4s ease-out both;
-}
-.shot.pan {
-  animation-name: camera-pan;
-}
-@keyframes camera {
-  from {
-    transform: scale(1.18);
-  }
-  to {
-    transform: scale(1.02);
-  }
-}
-@keyframes camera-pan {
-  from {
-    transform: scale(1.12) translateX(4%);
-  }
-  to {
-    transform: scale(1.12) translateX(-4%);
-  }
 }
 #screen .caption {
-  min-height: 2.9em;
+  position: absolute;
+  left: max(env(safe-area-inset-left, 0px), 14px);
+  right: max(env(safe-area-inset-right, 0px), 14px);
+  bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 3.6em);
   margin: 0;
-  max-width: 24em;
+  max-width: none;
+  text-align: center;
+  pointer-events: none;
   font:
-    700 1.24em/1.35 Fredoka,
+    700 clamp(20px, 6.2vmin, 34px) / 1.22 Fredoka,
     sans-serif;
-  color: #ffeec0;
+  color: #fff;
+}
+.caption span {
+  display: inline-block;
+  max-width: 15em;
+  text-wrap: balance;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.3em #1d1440;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.1em 0 #1d1440);
+  animation: caption 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) both;
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    transform: translateY(0.8em) scale(0.86);
+  }
 }
 .skip {
   position: absolute;
@@ -3233,45 +3043,14 @@ p {
   min-height: 2.8em;
   color: #ffeec0;
 }
+.film .skip {
+  text-shadow:
+    0 0 6px #1d1440,
+    0 1px 3px #1d1440;
+}
 .onward {
   position: absolute;
   inset: 0;
-}
-.sway {
-  transform-box: fill-box;
-  transform-origin: 50% 80%;
-  animation: sway 1.9s ease-in-out infinite alternate;
-}
-@keyframes sway {
-  from {
-    transform: rotate(-3deg);
-  }
-  to {
-    transform: rotate(3deg) translateY(3px);
-  }
-}
-.belt {
-  animation: belt 0.95s linear infinite;
-}
-@keyframes belt {
-  to {
-    transform: translateX(-74px);
-  }
-}
-.story-float,
-.film .float {
-  animation: pulse 1.6s ease-in-out infinite;
-}
-.dozing .rr-bird-eyes {
-  animation: none;
-  transform: scaleY(0.1);
-}
-.dozing .rr-bird-foot {
-  visibility: hidden;
-}
-.still .rr-bird-step,
-.still .rr-bird-eyes {
-  animation: none;
 }
 #screen.credits {
   background: linear-gradient(#ffe9b8, #ffc7a6);
@@ -3536,11 +3315,10 @@ p {
     grid-template-columns: 1fr 1fr;
     width: min(100%, 44em);
   }
-  #screen.film {
-    gap: 0.5em;
-  }
   #screen .caption {
-    min-height: 1.5em;
+    bottom: max(env(safe-area-inset-bottom, 0px), 14px);
+  }
+  .caption span {
     max-width: none;
   }
   #screen.name {
@@ -3616,21 +3394,12 @@ kbd {
 
 /* The retro look: low-resolution ponds and tiles, pixel sprites on the board
    and faint scan lines. Options can switch it off. */
-.retro :is(#pip, .vs-runner, #lives) > .rr-bird,
 .retro :is(.tile, #stock, .vs-next) > .rr-ring {
-  background: url(media/sprites.webp) 90.909% 0% / 1200% 300% no-repeat;
+  background: url(media/sprites.webp) 0 0 / 100% 100% no-repeat;
   image-rendering: pixelated;
-  filter: none !important;
 }
-.retro :is(#pip, .vs-runner, #lives) > .rr-bird > *,
 .retro :is(.tile, #stock, .vs-next) > .rr-ring > * {
   visibility: hidden !important;
-}
-.retro :is(#pip, .vs-runner) > .rr-duck {
-  background-position-y: 50%;
-}
-.retro :is(.tile, #stock, .vs-next) > .rr-ring {
-  background-position: 0% 100%;
 }
 .retro .tile > .rr-ring {
   animation: retro-bob 0.8s steps(2) infinite alternate;
@@ -3640,67 +3409,8 @@ kbd {
     transform: translateY(-8%);
   }
 }
-.retro :is(#pip, .vs-runner).walk > .rr-bird {
-  animation: retro-walk 0.44s step-end infinite;
-}
-.retro #pip:is(.fast, .sprint) > .rr-bird {
-  animation-duration: 0.2s;
-}
-.retro #pip.sprint > .rr-bird {
-  filter: hue-rotate(-24deg) saturate(1.3) !important;
-}
-.retro :is(#pip, .vs-runner).panic > .rr-bird {
-  animation: retro-panic 0.24s step-end infinite;
-}
-.retro :is(#pip, .vs-runner).cheer > .rr-bird {
-  animation: retro-cheer 0.4s step-end infinite;
-}
-.retro :is(#pip, .vs-runner).swim > .rr-bird {
-  clip-path: none;
-  animation: retro-swim 0.5s step-end infinite;
-}
-@keyframes retro-walk {
-  0% {
-    background-position-x: 0%;
-  }
-  25% {
-    background-position-x: 9.0909%;
-  }
-  50% {
-    background-position-x: 18.1818%;
-  }
-  75% {
-    background-position-x: 27.2727%;
-  }
-}
-@keyframes retro-panic {
-  0% {
-    background-position-x: 36.3636%;
-    rotate: -12deg;
-  }
-  50% {
-    background-position-x: 45.4545%;
-    rotate: 12deg;
-  }
-}
-@keyframes retro-cheer {
-  0% {
-    background-position-x: 54.5455%;
-  }
-  50% {
-    background-position-x: 63.6364%;
-  }
-}
-@keyframes retro-swim {
-  0% {
-    background-position-x: 72.7273%;
-  }
-  50% {
-    background-position-x: 81.8182%;
-  }
-}
-.retro #pip.egg > .rr-bird {
-  background: none;
+.retro #lives .rr-bird {
+  image-rendering: pixelated;
 }
 .retro body:after {
   content: '';
@@ -3709,4 +3419,8 @@ kbd {
   z-index: 40;
   pointer-events: none;
   background: repeating-linear-gradient(#00000018 0 1px, #0000 1px 3px);
+}
+/* Films keep their paint clean. */
+.retro body:has(#screen.film:not([hidden])):after {
+  display: none;
 }

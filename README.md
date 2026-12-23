@@ -25,7 +25,7 @@ Two people can share one keyboard in VS Mode. Ripple uses W A S D, Q and E to tu
 
 ## Clear Mode
 
-Ripple hatches onto a 6 × 6 pond and never stops walking. There are ten ponds, from Garden pond to Starry sea. Pick Easy, Normal or Hard on the mode screen.
+Ripple drops in as an egg, pecks its way out and never stops walking. The pond is 6 × 6. There are ten ponds, from Garden pond to Starry sea. Pick Easy, Normal or Hard on the mode screen.
 
 1. **Tap to turn.** Every tap turns a road one quarter clockwise. Hold **Boost** to run.
 2. **Slide to push** a road, or a whole line, into open water. The bird's own road moves too. A blocked road makes the bird turn back.
@@ -46,7 +46,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 
 ## Sound studio
 
-Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 39 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
+Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 42 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
 
 In **Automatic**, Clear Mode and the lessons play *Skipjack Shuffle*, Versus plays *Buoy Blitz*, and the island puzzles play *Lantern Cove*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
 
