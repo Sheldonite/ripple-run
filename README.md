@@ -2,35 +2,60 @@
 
 [Play Ripple Run on your phone](https://sheldonite.github.io/ripple-run/)
 
-The bird starts walking immediately on a 6 × 6 board. Stage 1 opens with 28 roads in three colors, eight gaps and a 60-second clock. Tap the stage number to pick an unlocked stage and difficulty.
+## iPhone Home Screen
 
-1. **Tap to turn** a road. The arrow button changes turn direction. The glowing path shows where the bird can go. Crossings go straight through. Hold **Boost** to speed up.
-2. **Push a line** of roads toward a gap by dragging the first road. You can carry the bird on its own tile. If the bird reaches water, fill the gap or slide it to safety before it falls.
-3. **Link colors** by crossing at least two roads of one color in a row. Change color to clear the chain. A blocked edge sends the bird back and can clear even a single road as the bird leaves. Each road gives up to four seconds, with a maximum of 60 on the clock.
-4. **Catch the ring.** Clear the target to drop the life ring into open water. Slide it into the bird’s path. Watch **Next** for new roads that keep landing while you chase the ring.
+1. Open [Ripple Run](https://sheldonite.github.io/ripple-run/) in Safari.
+2. Tap **Share**, then **Add to Home Screen**, then **Add**.
+3. Open it once from the new icon while online and wait for **Ready offline** at the bottom of the title screen.
 
-On a new Normal run, tap the upper-right coral bend in the center loop once with the arrow set clockwise. When the ring lands, slide it one space left. A fall or timeout costs one heart. **Try again** resets the stage and its target while retaining the run’s score, total clears and best chain. **New run** starts the current stage with three hearts and zero points.
+After that it opens full screen with no connection. Updates arrive the next time you open it online. The Home Screen game keeps its own save, separate from Safari. To bring a Safari save over, use **Options → Save & backup** in both.
 
-## More ways to play
+## Controls
 
-- [Lessons](https://sheldonite.github.io/ripple-run/?play=learn) give you three guided boards and unlimited retries. Practice chains, row pushes and U-turns.
-- [2P Versus](https://sheldonite.github.io/ripple-run/?play=versus) puts two live 4 × 4 boards on one screen. Rotate the phone for side-by-side play. Each player needs ten clears to release their ring. Reach it first or stay dry when your opponent falls. After 60 seconds, the player with more clears wins. Replay a tie. The first player to win twice takes the match.
-- [Island puzzles](https://sheldonite.github.io/ripple-run/?play=islands) include the original 24 puzzles, Rapids and a pass-and-play race.
+Any tap, click, key or button starts the game from the title screen. Hints change to match whatever you used last. **Options → Controls** lists everything in the game.
 
-**Pause** opens these modes from the arcade. Each keeps its own progress. If you played an earlier version, reopen the game online and reload once to pick up the update. Your saved board stays in place. Choose **Pause → New run** to begin the updated layout.
+| | Pick a road | Turn right / left | Slide | Run | Pause |
+|---|---|---|---|---|---|
+| **Touch** | Tap it | Right half / left half | Swipe | Hold Boost | Pause button |
+| **Mouse** | Click it | Right half / left half, or right-click for left | Drag | Hold Boost | Pause button |
+| **Keyboard** | Arrows or W A S D | Enter or E / Q | Shift + arrows | Hold Space | Esc or P |
+| **Controller** | Stick or D-pad | Right / left button | Hold bottom button | Hold a shoulder | Start |
+
+Two people can share one keyboard in VS Mode. Ripple uses W A S D, Q and E to turn, left Shift to slide and Space to run. Puddle uses the arrows, comma and period to turn, right Shift to slide and slash to run.
+
+## Clear Mode
+
+Ripple hatches onto a 6 × 6 pond and never stops walking. There are ten ponds, from Garden pond to Starry sea. Pick Easy, Normal or Hard on the mode screen.
+
+1. **Tap to turn.** Tap a road's right half to turn it right or its left half to turn it left. The round arrows button switches to one direction. Hold **Boost** to run.
+2. **Slide to push** a road, or a whole line, into open water. The bird's own road moves too. A blocked road makes the bird turn back.
+3. **Link colors.** Cross at least two roads of one color. They turn white and vanish when the color changes. A number over the bird counts the chain. Longer chains score far more and give back time.
+4. **Catch the ring.** Clear the target to drop the life ring, then slide it into the bird's path. The next pond starts by itself. Empty the whole pond first for 100,000 points.
+
+At an edge the road rocks and **Warning!** flashes. Fill the gap before the bird falls. When the clock runs out the bird sprints, and every road it leaves sinks without counting. You can still reach a ring that is already out.
+
+You start with one bird and two in reserve. A fall uses one and restarts the pond with your score kept. After the last bird you get one **Continue**, which keeps the pond but resets the score. High scores go into the ranking under three initials. Finish pond ten for the ending. Finish without a continue for a small change to the title screen.
+
+## Other modes
+
+- **Beginner** has three short lessons with unlimited tries.
+- **VS Mode** puts two 4 × 4 boards on one phone. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
+- **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
+
+**Options** sets difficulty, VS wins, how taps turn, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines. Turn it off for smooth artwork.
 
 ## Sound studio
 
-Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 35 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
+Tap **Pause → Sound studio** to listen without running down the clock. Choose a track, move the Music and Sounds sliders independently, or select any of 39 effects and tap **Test**. A level of zero mutes that channel. The game keeps these settings on the device and includes them in backups.
 
-In **Automatic**, the bird arcade and lessons play *Skipjack Shuffle*, Versus plays *Buoy Blitz*, and the island puzzles play *Lantern Cove*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
+In **Automatic**, Clear Mode and the lessons play *Skipjack Shuffle*, Versus plays *Buoy Blitz*, and the island puzzles play *Lantern Cove*. Selecting a track keeps it across modes. The game plays each tune with local Web Audio instruments. Music and effects work offline after the first load.
 
-## Personal leaderboard
+## Personal records
 
-Tap the trophy beside your score or choose **Pause → Leaderboard**. Checking records freezes the clock. Close the leaderboard to return to the screen you came from.
+Tap your score or choose **Pause → Personal records**. Checking records freezes the clock.
 
 - **Scores** shows your top ten runs overall or on Easy, Normal or Hard. Your current run appears as soon as you score. Retries and later stages update the same entry. Starting a new run keeps the old score. Earlier runs win a tie.
-- **Times** shows your fastest finish for each arcade stage by difficulty. Hold Boost to chase a faster time. Pauses don't count.
+- **Times** shows your fastest finish for each stage by difficulty. Hold Boost to chase a faster time. Pauses don't count.
 - **Islands** lists the fewest moves for each puzzle you've cleared and your longest Rapids streak.
 
 Results show how much you improved or how close you are to your best. Lessons and two-player matches stay separate from your solo scores. An earlier high score with no recorded date or difficulty appears in the overall list.
@@ -38,8 +63,6 @@ Results show how much you improved or how close you are to your best. Lessons an
 Records stay on this device and work offline. Use **Pause → Save & backup** to keep a separate copy of scores, progress and settings. Restoring a backup replaces the current save. Your browser and home-screen app may use separate storage. If so, copy the save between them.
 
 ## Offline play and saves
-
-Add the game to your home screen while online. Launch it from the icon and wait for **Ready offline** in Pause or the leaderboard before disconnecting.
 
 The game automatically saves progress, unfinished boards and settings in this browser. A run resumes paused, so you can get your bearings. Clearing site data will erase local saves. Use **Pause → Save & backup** to keep a copy or transfer it to another device.
 

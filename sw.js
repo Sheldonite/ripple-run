@@ -1,11 +1,13 @@
-const revision = '4a6682a442ed70c6'
+const revision = '4b1dcb38f459eab6'
 const files = {
-  "game.css": "sha256-QnTXoC2p51a9r7lCqGD2sdfTPzYJdqp6PWB5LgIAUhM=",
-  "game.js": "sha256-eJhlq2vN5KcswJm7ze+DuaW8OAyre5gvSx6gxdZnb4g=",
-  "icon-192.png": "sha256-uqmLsb2o+8srgoC0sVb7eRS7XxQ1xDAIRw3uVAvGLVI=",
-  "icon-512.png": "sha256-kmrg+DLnez5Mgb4NRirwIVYWCQpFVB6Re58+i/TO4Hc=",
-  "index.html": "sha256-OTiiHbfPV9HsEqXBt9CNs4xEaHtLj1UFKA4Yv8Q0Sl0=",
-  "manifest.webmanifest": "sha256-LqDYLwA/BbFUKSR8hpG3wgOZamdQYnSxukqAofzjeEs=",
+  "game.css": "sha256-RcVQZMIhyisRcECt3EYdYpqWJ6aW6gPM6hraHGwNxf8=",
+  "game.js": "sha256-qFmz8Cb0P7HHvflWZonvgCLPd1wG7E0cZM9S66E/rYU=",
+  "icon-180.png": "sha256-scstPWHlrb3iVxPUMMNnj+sEwP3jKc8rBm+MgIu94zM=",
+  "icon-192.png": "sha256-RawMtPu3IvAGDusUUt7LSCr7AMtm1IUKNOS+diq6lCo=",
+  "icon-512.png": "sha256-J21TynHLHmDkYn30V6TGVcl1xw2LN3R0SZAm3RDP7gc=",
+  "icon-maskable.png": "sha256-ZVb5T4dw6Es18raOmDUryznezUydFkOaPvEdtohTFQY=",
+  "index.html": "sha256-Mg2EPws+rCyNSMSIiuj8DBb3K42s8OhnEDjnlhZPjyk=",
+  "manifest.webmanifest": "sha256-vWQ8NJKEjIbWrM8u4UJflwRJoReut6SKuHo6BbOMsO4=",
   "media/fredoka-license.txt": "sha256-m71PXxB4ldWiE1ebc4IfrdBRBSQc9DYOhgUBmfz9YDQ=",
   "media/fredoka.woff2": "sha256-7mG0isq0L8/uThw5iwO7rn4J0b6EcXecRAqX3IURjBY=",
   "media/islands.webp": "sha256-1W/O7f+xwKSx1Weo4PsgRbJInZdcMSbZeXCP+LDqObY=",
@@ -15,7 +17,9 @@ const files = {
   "media/nunito-license.txt": "sha256-QJkb+gKsYgquFtxSfzxHdlol5D8nDUwwHuarZjqNkBU=",
   "media/nunito.woff2": "sha256-nKMvXYM0V5OHNhCWlEKG30UScqVXuwm9kGJUpiOrqZ4=",
   "media/otter.webp": "sha256-4a334DRW1eA1GwJSG0dtwxvs/P00zM+ugs7+vRXBxpE=",
-  "media/rafts.webp": "sha256-0HvsCxluWTHwA5ltsfCF3s9qEgDPxuEs/YGfrQXBwG4="
+  "media/rafts-retro.webp": "sha256-HiV8teZjlVtfYHkpT1MLxlqyuTvyh547Imzj1SI+0mU=",
+  "media/rafts.webp": "sha256-aekrfebkHlL5HoCRVgVQi/004zv1JOUSZogvj/x/0hU=",
+  "media/sprites.webp": "sha256-kDD0XgAJ3G9LHFFcww5xq568ZY+9SAT8utx5XxoEKpQ="
 }
 
 const scope = self.registration.scope

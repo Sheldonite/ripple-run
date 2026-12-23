@@ -1,16 +1,18 @@
 {
+  "id": "./",
   "name": "Ripple Run",
   "short_name": "Ripple Run",
-  "description": "Keep a songbird above water as new roads drop in. Slide and turn tiles, match colors and reach the life ring.",
+  "description": "Keep a runaway songbird dry. Turn and slide roads, match colors and reach the life ring across ten ponds.",
   "lang": "en",
   "categories": ["games"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0ccce2",
-  "theme_color": "#0ccce2",
+  "background_color": "#4f86d4",
+  "theme_color": "#4f6fd0",
   "icons": [
     { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192" },
-    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "./icon-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
   ]
 }
