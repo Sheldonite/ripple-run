@@ -14,10 +14,10 @@ After that it opens full screen with no connection. Updates arrive the next time
 
 Any tap, click, key or button starts the game from the title screen. Hints change to match whatever you used last. **Options → Controls** lists everything in the game.
 
-| | Pick a road | Turn right / left | Slide | Run | Pause |
+| | Pick a road | Turn clockwise / back | Slide | Run | Pause |
 |---|---|---|---|---|---|
-| **Touch** | Tap it | Right half / left half | Swipe | Hold Boost | Pause button |
-| **Mouse** | Click it | Right half / left half, or right-click for left | Drag | Hold Boost | Pause button |
+| **Touch** | Tap it | Tap | Swipe | Hold Boost | Pause button |
+| **Mouse** | Click it | Click / right-click | Drag | Hold Boost | Pause button |
 | **Keyboard** | Arrows or W A S D | Enter or E / Q | Shift + arrows | Hold Space | Esc or P |
 | **Controller** | Stick or D-pad | Right / left button | Hold bottom button | Hold a shoulder | Start |
 
@@ -27,7 +27,7 @@ Two people can share one keyboard in VS Mode. Ripple uses W A S D, Q and E to tu
 
 Ripple hatches onto a 6 × 6 pond and never stops walking. There are ten ponds, from Garden pond to Starry sea. Pick Easy, Normal or Hard on the mode screen.
 
-1. **Tap to turn.** Tap a road's right half to turn it right or its left half to turn it left. The round arrows button switches to one direction. Hold **Boost** to run.
+1. **Tap to turn.** Every tap turns a road one quarter clockwise. Hold **Boost** to run.
 2. **Slide to push** a road, or a whole line, into open water. The bird's own road moves too. A blocked road makes the bird turn back.
 3. **Link colors.** Cross at least two roads of one color. They turn white and vanish when the color changes. A number over the bird counts the chain. Longer chains score far more and give back time.
 4. **Catch the ring.** Clear the target to drop the life ring, then slide it into the bird's path. The next pond starts by itself. Empty the whole pond first for 100,000 points.
@@ -42,7 +42,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 - **VS Mode** puts two 4 × 4 boards on one phone. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
-**Options** sets difficulty, VS wins, how taps turn, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines. Turn it off for smooth artwork.
+**Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines. Turn it off for smooth artwork.
 
 ## Sound studio
 

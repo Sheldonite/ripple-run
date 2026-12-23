@@ -2045,7 +2045,7 @@ p {
 .arcade #run {
   touch-action: none;
   gap: 0.3em;
-  width: 62%;
+  width: 79%;
 }
 .arcade #run span {
   font-size: 1.4em;
@@ -2053,23 +2053,6 @@ p {
 .arcade #run.active {
   transform: translateY(0.14em);
   filter: brightness(1.2);
-}
-.arcade #undo {
-  gap: 0;
-}
-.arcade #undo .icon {
-  width: 46%;
-  height: 46%;
-}
-.arcade #undo[data-mode='0'] .icon {
-  width: 34%;
-  height: 34%;
-  stroke-width: 3.8;
-  margin: 0 0.04em;
-}
-.arcade #undo[data-mode='0'] .icon:first-child,
-.arcade #undo[data-mode='2'] .icon {
-  transform: scaleX(-1);
 }
 .speed .minor {
   font-size: 0.88em;
@@ -2389,22 +2372,6 @@ p {
   width: 3.05em;
   height: 3.05em;
 }
-.vs-buttons .vs-turn {
-  height: 3.36em;
-  width: 3.36em;
-}
-.vs-turn {
-  gap: 0;
-}
-.vs-turn[data-mode='0'] .icon {
-  width: 34%;
-  height: 34%;
-  margin: 0 0.04em;
-}
-.vs-turn[data-mode='0'] .icon:first-child,
-.vs-turn[data-mode='2'] .icon {
-  transform: scaleX(-1);
-}
 .vs-buttons .vs-boost {
   height: 4.4em;
   width: 4.05em;
@@ -2505,10 +2472,6 @@ p {
   .vs-next {
     width: 2.33em;
     height: 2.33em;
-  }
-  .vs-buttons .vs-turn {
-    height: 3.08em;
-    width: 3.08em;
   }
   .vs-buttons .vs-boost {
     width: 6.35em;
