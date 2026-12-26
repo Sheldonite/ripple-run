@@ -2093,6 +2093,11 @@ p {
 #vsCode::placeholder {
   color: #92a6cf;
 }
+#vsCode[readonly] {
+  margin-top: 0.5em;
+  font-size: 1.45em;
+  width: 70%;
+}
 #vsRoom {
   display: block;
   width: fit-content;
@@ -2430,6 +2435,19 @@ p {
   flex: 1;
   min-width: 0;
 }
+#duel .vs-mine .vs-status strong {
+  font-size: 0.94em;
+  padding-inline: 0.35em;
+}
+#duel .vs-mine .vs-quota {
+  min-width: 4.8em;
+  font-size: 0.95em;
+  margin-right: 0.35em;
+}
+#duel .vs-mine .vs-wins .gem {
+  width: 1.28em;
+  height: 1.28em;
+}
 @media (min-aspect-ratio: 1/1) {
   #duel[data-seat] .vs-mine {
     order: -1;
@@ -2559,16 +2577,6 @@ p {
     order: 1;
     grid-template: 2.18em 16em 3.5em / 16em;
     gap: 0.85em;
-  }
-  .vs-mine .vs-status strong {
-    font-size: 1em;
-    padding-inline: 0.35em;
-  }
-  .vs-mine .vs-quota {
-    font-size: 0.98em;
-  }
-  .vs-mine .vs-wins .gem {
-    width: 1.35em;
   }
   .vs-mine .vs-buttons,
   .vs-mine .vs-preview,

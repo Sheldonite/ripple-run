@@ -2,7 +2,7 @@
 
 ## Play on two phones
 
-Open the Render version of Ripple Run. Pick **VS Mode → Online VS → Create room**. Your friend can scan the QR code or open the invite, then tap **Join room**. They can also open Online VS and type the five letters.
+Open [Online VS](https://ripple-run.onrender.com/?play=versus&online=1) and tap **Create room**. Your friend can scan the QR code or open the invite, then tap **Join room**. They can also open Online VS and type the five letters.
 
 Both players tap **Ready**. Your board is the larger one in portrait. The smaller board shows your rival. Turn the phone sideways to see both side by side. Either player can pause. A dropped connection pauses the game and reserves your place for 30 seconds. Return in the same tab to resume.
 
@@ -14,7 +14,7 @@ Use Node 24.2 or later. Run `npm ci`, then `npm test` and `npm start`. The compi
 
 ## iPhone Home Screen
 
-1. Open the Render game address in Safari. The [GitHub Pages edition](https://sheldonite.github.io/ripple-run/) supports single-device play.
+1. Open [Ripple Run](https://ripple-run.onrender.com/) in Safari. The [GitHub Pages edition](https://sheldonite.github.io/ripple-run/) supports single-device play.
 2. Tap **Share**, then **Add to Home Screen**, then **Add**.
 3. Open it once from the new icon while online and wait for **Ready offline** at the bottom of the title screen.
 
