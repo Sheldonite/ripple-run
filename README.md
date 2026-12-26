@@ -1,10 +1,20 @@
 # Ripple Run
 
-[Play Ripple Run on your phone](https://sheldonite.github.io/ripple-run/)
+## Play on two phones
+
+Open the Render version of Ripple Run. Pick **VS Mode → Online VS → Create room**. Your friend can scan the QR code or open the invite, then tap **Join room**. They can also open Online VS and type the five letters.
+
+Both players tap **Ready**. Your board is the larger one in portrait. The smaller board shows your rival. Turn the phone sideways to see both side by side. Either player can pause. A dropped connection pauses the game and reserves your place for 30 seconds. Return in the same tab to resume.
+
+The host sets the number of wins in Options. Online scores stay in the room, separate from local saves. Leaving ends the room. Rooms also close when the server restarts or after ten minutes of inactivity between rounds.
+
+## Run the game server
+
+Use Node 24.2 or later. Run `npm ci`, then `npm test` and `npm start`. The compiled game is in `dist/`. HTTP and WebSocket traffic share `PORT` (default 10000). The server provides `/healthz` and accepts same-origin game connections at `/vs`. Run one instance because matches live in memory.
 
 ## iPhone Home Screen
 
-1. Open [Ripple Run](https://sheldonite.github.io/ripple-run/) in Safari.
+1. Open the Render game address in Safari. The [GitHub Pages edition](https://sheldonite.github.io/ripple-run/) supports single-device play.
 2. Tap **Share**, then **Add to Home Screen**, then **Add**.
 3. Open it once from the new icon while online and wait for **Ready offline** at the bottom of the title screen.
 
@@ -39,7 +49,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 ## Other modes
 
 - **Beginner** has three short lessons with unlimited tries.
-- **VS Mode** puts two 4 × 4 boards on one phone. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
+- **VS Mode** puts two 4 × 4 boards on one or two phones. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
 **Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and dresses the score bar, buttons and menus like an old console, with arcade lettering. Turn it off for smooth artwork.

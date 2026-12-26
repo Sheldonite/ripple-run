@@ -1,0 +1,17 @@
+{
+  "name": "ripple-run",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server/start.mjs",
+    "test": "node --test tests/rooms.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

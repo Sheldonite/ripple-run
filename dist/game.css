@@ -2050,6 +2050,93 @@ p {
 #game.vs-away {
   display: none;
 }
+/* Online rooms use the same boards, with only the local controls enabled. */
+.vs-friends,
+.vs-join {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.45em auto;
+}
+.vs-friends img {
+  position: static;
+  width: 2.8em;
+  height: 2.8em;
+  image-rendering: pixelated;
+}
+.vs-friends img:last-child {
+  transform: scaleX(-1);
+}
+.vs-label {
+  display: block;
+  color: var(--soft);
+  margin: 0.6em auto 0.4em;
+}
+#vsCode,
+#vsRoom {
+  background: var(--inset);
+  color: var(--gold);
+  letter-spacing: 0.13em;
+  padding: 0.23em 0.22em 0.23em 0.35em;
+  font: 700 1.12em/1.3 monospace;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+  border: 0.1em solid #739bff;
+}
+#vsCode {
+  min-width: 0;
+  width: 49%;
+  text-transform: uppercase;
+}
+#vsCode::placeholder {
+  color: #92a6cf;
+}
+#vsRoom {
+  display: block;
+  width: fit-content;
+  margin: 0.4em auto 0;
+  font-size: 1.42em;
+}
+#vsQR:not([hidden]) {
+  display: block;
+  margin: 0.4em auto;
+  width: min(46vw, 28vh, 190px);
+  image-rendering: pixelated;
+}
+#vsMessage:empty {
+  display: none;
+}
+#vsMessage {
+  color: #ffe19e;
+}
+.vs-ready {
+  color: #94ffbf;
+}
+#vsPeer {
+  margin-bottom: 0;
+}
+#panel [data-do='vsReadyOnline']:disabled {
+  filter: saturate(0.3) brightness(0.8);
+}
+#panel [data-do='vsOnline'].action {
+  margin-top: 0.1em;
+  --face: linear-gradient(#40b0ff, #2478e0);
+  --edge: #14468b;
+  --ring: #0b255b;
+  --glow: #c6efff;
+}
+.retro #panel [data-do='vsOnline'].action {
+  --flat: linear-gradient(#4fb4ff 0 50%, #2a86ee 0);
+  text-shadow: 2px 2px 0 #084096;
+}
+.vs-rival .vs-board {
+  pointer-events: none;
+}
+.vs-rival .vs-buttons .vs-boost {
+  display: none;
+}
 .vs-away.paused ~ #duel * {
   animation-play-state: paused !important;
 }
@@ -2344,6 +2431,15 @@ p {
   min-width: 0;
 }
 @media (min-aspect-ratio: 1/1) {
+  #duel[data-seat] .vs-mine {
+    order: -1;
+  }
+  #duel[data-seat] .vs-rival {
+    order: 1;
+  }
+  .vs-rival .vs-buttons {
+    justify-content: center;
+  }
   #duel {
     grid-template-columns: 16em 8.1em 16em;
     gap: 1.05em;
@@ -2423,6 +2519,78 @@ p {
   }
   .vs-clock {
     font-size: 1.25em;
+  }
+}
+@media (max-aspect-ratio: 999/1000) {
+  #duel[data-seat] {
+    font-size: min(5.55vw, 2.54vh, 30px);
+    font-size: min(5.55cqw, 2.54cqh, 30px);
+    gap: 1em;
+  }
+  .vs-rival {
+    order: -1;
+    grid-template: 8em / 8em 7em;
+    gap: 1em;
+  }
+  .vs-rival .vs-status {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    padding: 0.35em;
+    border-radius: 0.7em;
+    justify-content: space-evenly;
+  }
+  .vs-rival .vs-status strong {
+    padding-block: 0.25em;
+  }
+  .vs-rival .vs-quota {
+    margin-right: 0;
+    font-size: 1em;
+  }
+  .vs-rival .vs-board {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.5em;
+  }
+  .vs-rival .vs-buttons {
+    display: none;
+  }
+  .vs-mine {
+    order: 1;
+    grid-template: 2.18em 16em 3.5em / 16em;
+    gap: 0.85em;
+  }
+  .vs-mine .vs-status strong {
+    font-size: 1em;
+    padding-inline: 0.35em;
+  }
+  .vs-mine .vs-quota {
+    font-size: 0.98em;
+  }
+  .vs-mine .vs-wins .gem {
+    width: 1.35em;
+  }
+  .vs-mine .vs-buttons,
+  .vs-mine .vs-preview,
+  .vs-mine .vs-buttons .vs-boost {
+    flex-direction: row;
+    align-items: center;
+  }
+  .vs-mine .vs-preview {
+    width: 6em;
+    padding-inline: 0.5em;
+  }
+  .vs-mine .vs-next {
+    height: 2.6em;
+    width: 2.6em;
+  }
+  .vs-mine .vs-buttons .vs-boost {
+    width: 8.4em;
+    height: 3.2em;
+    gap: 0.45em;
+  }
+  #duel[data-seat] .vs-brand {
+    width: 3.8em;
   }
 }
 
