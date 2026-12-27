@@ -7,30 +7,22 @@ import { attachRooms } from '../server/rooms.mjs'
 import { Current } from '../src/current.js'
 import { canSabotage, newPowers, newRound, roundWinner, stepRound, usePower } from '../src/round.js'
 
-test('only completed rounds have a winner, independent of seat order', () => {
-  const win = { outcome: 'win', elapsed: 20 }
-  const time = { outcome: 'time', cleared: 5 }
-  const splash = { outcome: 'splash', elapsed: 10 }
-  const playing = { outcome: null }
-  for (const [better, worse] of [
-    [win, time],
-    [win, splash],
-    [time, splash],
-    [win, { ...win, elapsed: 21 }],
-    [splash, { ...splash, elapsed: 9 }],
-    [time, { ...time, cleared: 4 }],
-  ]) {
-    assert.equal(roundWinner([better, worse]), 0)
-    assert.equal(roundWinner([worse, better]), 1)
-  }
-  for (const game of [win, time, splash, playing]) {
-    assert.equal(roundWinner([game, playing]), null)
-    assert.equal(roundWinner([playing, game]), null)
-    assert.equal(roundWinner([game, { ...game }]), null)
+test('only final points decide the winner, including ties across different outcomes', () => {
+  const playing = { outcome: null, score: 0 }
+  for (const outcome of ['win', 'time', 'splash']) {
+    const a = { outcome, elapsed: 20, cleared: 12, score: 2400 }
+    assert.equal(roundWinner([a, playing]), null)
+    assert.equal(roundWinner([playing, a]), null)
+    for (const other of ['win', 'time', 'splash']) {
+      const b = { outcome: other, elapsed: 30, cleared: 10, score: 2600 }
+      assert.equal(roundWinner([a, b]), 1)
+      assert.equal(roundWinner([b, a]), 0)
+      assert.equal(roundWinner([a, { ...b, score: a.score }]), null)
+    }
   }
 })
 
-test('the first ring freezes only that board and scores exactly once after the other bird finishes', () => {
+test('the first ring freezes only that board and the later, higher-scoring bird wins exactly once', () => {
   const match = newRound()
   assert.equal(match.bothFinish, true)
   const [a, b] = match.games
@@ -41,6 +33,8 @@ test('the first ring freezes only that board and scores exactly once after the o
     game.cleared = game.target
     game.chain = []
   }
+  a.score = 2000
+  b.score = 2600
   a.distance = 0.49
   const boosts = [true, true]
   assert.equal(stepRound(match, 0.1, boosts), false)
@@ -54,13 +48,20 @@ test('the first ring freezes only that board and scores exactly once after the o
   assert.equal(JSON.stringify(a), frozen)
   assert.equal(match.time, b.time)
   assert.ok(a.time > match.time)
+  assert.deepEqual(
+    match.games.map((game) => game.score),
+    [2000, 2600],
+  )
+  assert.deepEqual(match.wins, [0, 1])
   assert.equal(stepRound(match, 0.1, boosts), false)
-  assert.deepEqual(match.wins, [1, 0])
+  assert.deepEqual(match.wins, [0, 1])
 })
 
-test('a surviving player can run down the clock after a splash, and simultaneous finishes can tie', () => {
+test('a high score survives a splash and a tied next round leaves the match tally unchanged', () => {
   const match = newRound()
   const [a, b] = match.games
+  a.score = 400
+  a.cleared = 2
   a.move(10, 14)
   for (let n = 0; n < 120; n++) assert.equal(stepRound(match, 0.02, [true, false]), false)
   assert.equal(a.outcome, 'splash')
@@ -69,10 +70,14 @@ test('a surviving player can run down the clock after a splash, and simultaneous
   assert.equal(b.outcome, 'time')
   assert.equal(JSON.stringify(a), frozen)
   assert.equal(match.time, 0)
-  assert.deepEqual(match.wins, [0, 1])
+  assert.deepEqual(match.wins, [1, 0])
   const next = newRound(match)
+  assert.deepEqual(
+    next.games.map((game) => game.score),
+    [0, 0],
+  )
   assert.equal(stepRound(next, 60), true)
-  assert.deepEqual(next.wins, [0, 1])
+  assert.deepEqual(next.wins, [1, 0])
 })
 
 function run(match, ticks, boosts = [false, false]) {
@@ -281,7 +286,7 @@ test(
 )
 
 test(
-  'both phones see a frozen board, rate-limited cheers, a second splash and the same winner',
+  'both phones see a frozen board, rate-limited cheers and a points tie despite different splash times',
   { timeout: 5000 },
   async (t) => {
     const { hostPhone, guest, start, advance } = await fixture(t)
@@ -341,7 +346,11 @@ test(
     assert.deepEqual(await hostPhone.read(result), final)
     assert.deepEqual(final.match.games[1], first.match.games[1])
     assert.equal(final.match.games[0].outcome, 'splash')
-    assert.deepEqual(final.match.wins, [1, 0])
+    assert.deepEqual(
+      final.match.games.map((game) => game.score),
+      [0, 0],
+    )
+    assert.deepEqual(final.match.wins, [0, 0])
     assert.deepEqual((await start()).match.wins, [0, 0])
   },
 )
@@ -422,7 +431,7 @@ test(
 )
 
 test(
-  'either player can pause and both must be ready to resume or carry the score into round two',
+  'both phones resume together and award the win to the higher scorer even after an earlier splash',
   { timeout: 5000 },
   async (t) => {
     const { hostPhone, guest, start, advance } = await fixture(t, 2)
@@ -434,16 +443,44 @@ test(
     advance(4000)
     assert.deepEqual((await hostPhone.read()).match, paused.match)
     assert.deepEqual((await start()).match, paused.match)
-    await hostPhone.send({ type: 'move', i: 10, j: 14, seq: 1 }, { type: 'boost', down: true, seq: 2 })
-    await guest.send({ type: 'move', i: 10, j: 14, seq: 2 })
-    advance(3800)
-    const result = await guest.read((m) => m.phase === 'result')
-    assert.deepEqual(await hostPhone.read((m) => m.phase === 'result'), result)
-    assert.deepEqual(result.match.wins, [0, 1])
-    const next = await start()
-    assert.deepEqual(next.match.wins, [0, 1])
-    assert.deepEqual(next.boost, [false, false])
-    assert.equal(next.match.time, 60)
+    let seq = 1
+    for (let round = 1; round <= 2; round++) {
+      // The host opens a gap ahead. The guest clears three green roads,
+      // then falls into the newly created gap before the host falls.
+      await hostPhone.send({ type: 'move', i: 5, j: 1, seq: round })
+      await guest.send(
+        { type: 'move', i: 9, j: 8, seq: ++seq },
+        { type: 'move', i: 5, j: 9, seq: ++seq },
+        { type: 'move', i: 4, j: 5, seq: ++seq },
+        { type: 'turn', i: 9, left: true, seq: ++seq },
+        { type: 'boost', down: true, seq: ++seq },
+      )
+      advance(4600)
+      const first = await guest.read((m) => m.match.games[1].outcome)
+      assert.deepEqual(await hostPhone.read((m) => m.match.games[1].outcome), first)
+      assert.equal(first.phase, 'playing')
+      assert.deepEqual(
+        first.match.games.map((game) => game.score),
+        [0, 900],
+      )
+      assert.deepEqual(first.match.wins, [0, round - 1])
+      advance(2200)
+      const result = await guest.read((m) => m.phase === 'result')
+      assert.deepEqual(await hostPhone.read((m) => m.phase === 'result'), result)
+      assert.deepEqual(
+        result.match.games.map((game) => game.score),
+        [0, 900],
+      )
+      assert.deepEqual(result.match.wins, [0, round])
+      const next = await start()
+      assert.deepEqual(next.match.wins, [0, round === 2 ? 0 : 1])
+      assert.deepEqual(
+        next.match.games.map((game) => game.score),
+        [0, 0],
+      )
+      assert.deepEqual(next.boost, [false, false])
+      assert.equal(next.match.time, 60)
+    }
   },
 )
 

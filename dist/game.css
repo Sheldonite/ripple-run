@@ -2196,6 +2196,21 @@ p {
   font-size: 0.74em;
   white-space: nowrap;
 }
+.vs-total {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.2em auto 0.12em;
+  padding: 0.12em 0.25em;
+  background: #102154;
+  color: #ffed75;
+  border-radius: 0.28em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.retro .vs-total {
+  border-radius: 0;
+}
 @media (max-aspect-ratio: 999/1000) {
   #duel:not([data-seat]) #vsCheer {
     width: 4.05em;
@@ -2219,14 +2234,15 @@ p {
   justify-items: center;
   align-items: center;
   gap: 0.72em;
-  font-size: min(4.45vw, 2.22vh, 30px);
-  font-size: min(4.45cqw, 2.22cqh, 30px);
+  font-size: min(4.45vw, 2.14vh, 30px);
+  font-size: min(4.45cqw, 2.14cqh, 30px);
   color: white;
   text-shadow: 0 0.09em #06376c;
 }
 .vs-player {
   display: grid;
-  grid-template: 2.18em 16em / 16em 3.8em;
+  --status-height: 3.1em;
+  grid-template: var(--status-height) 16em / 16em 3.8em;
   gap: 0.67em 0.85em;
   --team: linear-gradient(#33d8ff, #008be6 70%);
   --base: #073e86;
@@ -2277,12 +2293,30 @@ p {
 .vs-wins .earned {
   filter: drop-shadow(0 0.08em 0.05em #002447);
 }
-.vs-quota {
-  font-size: 1.14em;
-  min-width: 5.3em;
-  margin-right: 0.45em;
+.vs-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 5.9em;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-right: 0.18em;
+  gap: 0.1em;
   text-align: center;
   white-space: nowrap;
+}
+.vs-score {
+  font-size: 1.16em;
+  font-variant-numeric: tabular-nums;
+  color: #ffea6b;
+  text-shadow: 0 0.09em #442041;
+}
+.vs-score.vs-long-score {
+  font-size: 0.9em;
+}
+.vs-quota {
+  font-size: 0.88em;
 }
 .vs-open .vs-quota {
   color: #fff468;
@@ -2506,18 +2540,16 @@ p {
   padding-inline: 0.18em;
   white-space: nowrap;
 }
+#duel .vs-main .vs-status {
+  gap: 0.12em;
+}
 #duel .vs-main .vs-status strong {
   font-size: 0.94em;
-  padding-inline: 0.35em;
-}
-#duel .vs-main .vs-quota {
-  min-width: 4.8em;
-  font-size: 0.95em;
-  margin-right: 0.35em;
+  padding-inline: 0.24em;
 }
 #duel .vs-main .vs-wins .gem {
-  width: 1.28em;
-  height: 1.28em;
+  width: 1.1em;
+  height: 1.1em;
 }
 @media (min-aspect-ratio: 1/1) {
   #duel[data-seat] .vs-main {
@@ -2532,20 +2564,20 @@ p {
   #duel {
     grid-template-columns: 16em 8.1em 16em;
     gap: 1.05em;
-    font-size: min(2.22vw, 4.03vh, 30px);
-    font-size: min(2.22cqw, 4.03cqh, 30px);
+    font-size: min(2.22vw, 3.91vh, 30px);
+    font-size: min(2.22cqw, 3.91cqh, 30px);
   }
   .vs-player {
-    grid-template: 2.18em 16em 3.38em / 16em;
+    grid-template: var(--status-height) 16em 3.38em / 16em;
     gap: 0.76em;
   }
   .vs-status strong {
     font-size: 1em;
     padding-inline: 0.5em;
   }
-  .vs-quota {
-    font-size: 1.05em;
-    margin-right: 0.35em;
+  .vs-wins .gem {
+    width: 1.25em;
+    height: 1.25em;
   }
   .vs-buttons,
   .vs-preview,
@@ -2632,9 +2664,9 @@ p {
   .vs-mini .vs-status strong {
     padding-block: 0.25em;
   }
-  .vs-mini .vs-quota {
+  .vs-mini .vs-stats {
     margin-right: 0;
-    font-size: 1em;
+    gap: 0.25em;
   }
   .vs-mini .vs-board {
     grid-column: 1;
@@ -2646,7 +2678,7 @@ p {
   }
   .vs-main {
     order: 1;
-    grid-template: 2.18em 16em 3.5em / 16em;
+    grid-template: var(--status-height) 16em 3.5em / 16em;
     gap: 0.85em;
   }
   .vs-main .vs-buttons,
@@ -4849,7 +4881,7 @@ kbd {
     font-size: min(5.55cqw, 2.41cqh, 30px);
   }
   #duel .vs-main {
-    grid-template-rows: 2.18em 16em 6.1em;
+    grid-template-rows: var(--status-height) 16em 6.1em;
   }
   #duel .vs-main .vs-buttons {
     display: grid;

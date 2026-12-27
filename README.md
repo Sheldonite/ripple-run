@@ -6,7 +6,9 @@ Open [Online VS](https://ripple-run.onrender.com/?play=versus&online=1) and tap 
 
 Both players tap **Ready**. Your board is the larger one in portrait. The smaller board shows your rival. Turn the phone sideways to see both side by side. Either player can pause. A dropped connection pauses the game and reserves your place for 30 seconds. Return in the same tab to resume.
 
-When your bird reaches the ring or falls, your phone follows your rival’s board. Tap **Cheer!** to send a heart and a chirp. The round score appears after both birds finish or the 60-second clock expires.
+**Highest score wins.** Each board shows the current points. Clearing two matching roads at once earns 400 points, three earns 900 and four earns 1,600. Reaching the ring or falling in locks in your points. The other player can keep scoring until they finish or the 60-second clock expires. Equal scores replay the round.
+
+When your bird reaches the ring or falls, your phone follows your rival’s board. Tap **Cheer!** to send a heart and a chirp.
 
 - **Golden towel**. Be the first bird to cross the road carrying the towel to earn one Sabotage. If both birds get there together, the towel moves to another road.
 - **Sabotage**. Clearing three or more matching roads at once also earns a use. While both birds are running, tap Sabotage and choose a highlighted rival road to turn it clockwise. On one screen, pick from the copy that appears on your side.
@@ -56,7 +58,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 ## Other modes
 
 - **Beginner** has three short lessons with unlimited tries.
-- **VS Mode** puts two 4 × 4 boards on one or two phones. Clear ten roads to release your ring. Each bird keeps playing until it reaches the ring, falls in or runs out of time. The first to the ring wins. If neither reaches it, staying dry beats a splash. If both splash, the later fall wins. If both run out of time, the player with more roads cleared wins. Exact ties replay. Set one, two or three wins in Options.
+- **VS Mode** puts two 4 × 4 boards on one or two phones. Clear ten roads to release your ring. Once both runs end, the player with more points earns a star. Tied scores replay. Points reset each round. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
 **Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and dresses the score bar, buttons and menus like an old console, with arcade lettering. Turn it off for smooth artwork.

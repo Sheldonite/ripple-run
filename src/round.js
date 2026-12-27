@@ -37,6 +37,7 @@ export function newRound(previous, reset = false) {
     games,
     powers: newPowers(games),
     bothFinish: true,
+    byPoints: true,
     wins: previous && !reset ? previous.wins.slice() : [0, 0],
     reverse: [false, false],
     time: seconds,
@@ -93,18 +94,10 @@ export function usePower(match, seat, action) {
   return true
 }
 
-// Reaching the ring beats surviving the clock, which beats falling in.
-// When both reach the ring, the faster bird wins. For two falls, last wins.
+// A finish locks in that bird's points. Compare only after both runs end.
 export function roundWinner([a, b]) {
-  if (!a.outcome || !b.outcome) return null
-  if (a.outcome !== b.outcome) return a.outcome === 'win' || b.outcome === 'splash' ? 0 : 1
-  if (a.outcome === 'time') {
-    if (a.cleared === b.cleared) return null
-    return a.cleared > b.cleared ? 0 : 1
-  }
-  if (a.elapsed === b.elapsed) return null
-  const first = a.elapsed < b.elapsed ? 0 : 1
-  return a.outcome === 'win' ? first : 1 - first
+  if (!a.outcome || !b.outcome || a.score === b.score) return null
+  return a.score > b.score ? 0 : 1
 }
 
 function tickBird(match, seat, delta, boost) {
