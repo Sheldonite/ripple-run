@@ -1,7 +1,7 @@
-const revision = '5f18a59eacbae38a'
+const revision = '58a8d43dfe8dab9c'
 const files = {
-  "game.css": "sha256-rUhW+BUKInTo1Xh987/dSpqvYmgZK77GVJlQAtQT0Fw=",
-  "game.js": "sha256-b3akotcMud8Tls/LBTR3XV40kfcxm/DTitADrU2TXg0=",
+  "game.css": "sha256-8wcYIL0Fz9Ovm6HWNISIudrFwyeMPq/kwtoqQLBsvOc=",
+  "game.js": "sha256-5Y8LLZIw0JN4YJWSZHxpyComoG5grBZksAWSSCEjPTI=",
   "icon-180.png": "sha256-Gi/AtQQNuwqYK/64Qc68DPqt/i4ONLtqscG1WmrFRtE=",
   "icon-192.png": "sha256-FuI16wKJsrKCI+cxeYnts2OEYFCat20IFZ+uYHVTH7Y=",
   "icon-512.png": "sha256-2oKin85pXlfjHLAG5ARKfb8vrIV8wNlY65odiGCmtuM=",

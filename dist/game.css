@@ -2136,11 +2136,80 @@ p {
   --flat: linear-gradient(#4fb4ff 0 50%, #2a86ee 0);
   text-shadow: 2px 2px 0 #084096;
 }
-.vs-rival .vs-board {
+:is(.vs-rival, .vs-done) .vs-board {
   pointer-events: none;
 }
-.vs-rival .vs-buttons .vs-boost {
+:is(.vs-rival, .vs-done) .vs-buttons .vs-boost,
+.vs-done .vs-buttons .vs-preview {
   display: none;
+}
+.vs-done .vs-buttons {
+  justify-content: center;
+}
+#vsCheer {
+  width: 7em;
+  height: 3em;
+  gap: 0.3em;
+}
+#vsCheer .heart,
+.vs-cheering .heart {
+  width: 1.55em;
+  height: 1.55em;
+}
+#vsCheer span {
+  font-size: 1.07em;
+}
+#vsCheer:disabled {
+  filter: saturate(0.6) brightness(0.88);
+}
+.vs-cheering {
+  pointer-events: none;
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  margin: auto;
+  height: 3.8em;
+  width: 87%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  background: #202865;
+  color: #fff;
+  border: 0.22em solid #ffec7b;
+  border-radius: 1em;
+  box-shadow: 0 0.28em #101946;
+}
+.vs-cheering span {
+  font-size: 1.55em;
+  white-space: nowrap;
+}
+.vs-cheering .heart {
+  font-size: 1.55em;
+}
+.retro .vs-cheering {
+  border-radius: 0;
+}
+.vs-pair small {
+  display: block;
+  margin-top: 0.23em;
+  font-size: 0.74em;
+  white-space: nowrap;
+}
+@media (max-aspect-ratio: 999/1000) {
+  #duel:not([data-seat]) #vsCheer {
+    width: 4.05em;
+    height: 4.4em;
+    flex-direction: column;
+    border-radius: 1em;
+  }
+  #duel:not([data-seat]) #vsCheer span {
+    font-size: 0.92em;
+  }
+  #duel .vs-mini.vs-mine .vs-status strong {
+    font-size: 0.95em;
+    padding-inline: 0.22em;
+  }
 }
 .vs-away.paused ~ #duel * {
   animation-play-state: paused !important;
@@ -2426,36 +2495,38 @@ p {
 }
 .vs-pair {
   margin: 0.8em auto;
-  gap: 0.5em;
-  font-size: 1.06em;
+  gap: 0.32em;
+  font-size: 1em;
   --team: linear-gradient(#33d8ff, #008be6 70%);
   --base: #073e86;
 }
 .vs-pair b {
   flex: 1;
   min-width: 0;
+  padding-inline: 0.18em;
+  white-space: nowrap;
 }
-#duel .vs-mine .vs-status strong {
+#duel .vs-main .vs-status strong {
   font-size: 0.94em;
   padding-inline: 0.35em;
 }
-#duel .vs-mine .vs-quota {
+#duel .vs-main .vs-quota {
   min-width: 4.8em;
   font-size: 0.95em;
   margin-right: 0.35em;
 }
-#duel .vs-mine .vs-wins .gem {
+#duel .vs-main .vs-wins .gem {
   width: 1.28em;
   height: 1.28em;
 }
 @media (min-aspect-ratio: 1/1) {
-  #duel[data-seat] .vs-mine {
+  #duel[data-seat] .vs-main {
     order: -1;
   }
-  #duel[data-seat] .vs-rival {
+  #duel[data-seat] .vs-mini {
     order: 1;
   }
-  .vs-rival .vs-buttons {
+  .vs-mini .vs-buttons {
     justify-content: center;
   }
   #duel {
@@ -2545,12 +2616,12 @@ p {
     font-size: min(5.55cqw, 2.54cqh, 30px);
     gap: 1em;
   }
-  .vs-rival {
+  .vs-mini {
     order: -1;
     grid-template: 8em / 8em 7em;
     gap: 1em;
   }
-  .vs-rival .vs-status {
+  .vs-mini .vs-status {
     grid-column: 2;
     grid-row: 1;
     flex-direction: column;
@@ -2558,41 +2629,41 @@ p {
     border-radius: 0.7em;
     justify-content: space-evenly;
   }
-  .vs-rival .vs-status strong {
+  .vs-mini .vs-status strong {
     padding-block: 0.25em;
   }
-  .vs-rival .vs-quota {
+  .vs-mini .vs-quota {
     margin-right: 0;
     font-size: 1em;
   }
-  .vs-rival .vs-board {
+  .vs-mini .vs-board {
     grid-column: 1;
     grid-row: 1;
     font-size: 0.5em;
   }
-  .vs-rival .vs-buttons {
+  .vs-mini .vs-buttons {
     display: none;
   }
-  .vs-mine {
+  .vs-main {
     order: 1;
     grid-template: 2.18em 16em 3.5em / 16em;
     gap: 0.85em;
   }
-  .vs-mine .vs-buttons,
-  .vs-mine .vs-preview,
-  .vs-mine .vs-buttons .vs-boost {
+  .vs-main .vs-buttons,
+  .vs-main .vs-preview,
+  .vs-main .vs-buttons .vs-boost {
     flex-direction: row;
     align-items: center;
   }
-  .vs-mine .vs-preview {
+  .vs-main .vs-preview {
     width: 6em;
     padding-inline: 0.5em;
   }
-  .vs-mine .vs-next {
+  .vs-main .vs-next {
     height: 2.6em;
     width: 2.6em;
   }
-  .vs-mine .vs-buttons .vs-boost {
+  .vs-main .vs-buttons .vs-boost {
     width: 8.4em;
     height: 3.2em;
     gap: 0.45em;

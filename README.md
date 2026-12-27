@@ -6,6 +6,8 @@ Open [Online VS](https://ripple-run.onrender.com/?play=versus&online=1) and tap 
 
 Both players tap **Ready**. Your board is the larger one in portrait. The smaller board shows your rival. Turn the phone sideways to see both side by side. Either player can pause. A dropped connection pauses the game and reserves your place for 30 seconds. Return in the same tab to resume.
 
+When your bird reaches the ring or falls, your phone follows your rival’s board. Tap **Cheer!** to send a heart and a chirp. The round score appears after both birds finish or the 60-second clock expires.
+
 The host sets the number of wins in Options. Online scores stay in the room, separate from local saves. Leaving ends the room. Rooms also close when the server restarts or after ten minutes of inactivity between rounds.
 
 ## Run the game server
@@ -49,7 +51,7 @@ You start with one bird and two in reserve. A fall uses one and restarts the pon
 ## Other modes
 
 - **Beginner** has three short lessons with unlimited tries.
-- **VS Mode** puts two 4 × 4 boards on one or two phones. Ripple plays Puddle the duckling. Clear ten roads to release your ring and reach it first, or stay dry when your rival falls. After 60 seconds most clears wins. Set one, two or three wins in Options.
+- **VS Mode** puts two 4 × 4 boards on one or two phones. Clear ten roads to release your ring. Each bird keeps playing until it reaches the ring, falls in or runs out of time. The first to the ring wins. If neither reaches it, staying dry beats a splash. If both splash, the later fall wins. If both run out of time, the player with more roads cleared wins. Exact ties replay. Set one, two or three wins in Options.
 - **Extras** holds the 24 island puzzles, stage select for practice, personal records, the opening and the ending.
 
 **Options** sets difficulty, VS wins, music, sounds, vibration and the **Retro look**, which draws the game in chunky pixels with faint scan lines and dresses the score bar, buttons and menus like an old console, with arcade lettering. Turn it off for smooth artwork.

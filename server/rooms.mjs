@@ -1,6 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto'
 import { WebSocket, WebSocketServer } from 'ws'
-import { newRound, roundWinner } from '../src/round.js'
+import { newRound, stepRound } from '../src/round.js'
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 const roomLimit = 64
@@ -24,6 +24,7 @@ function createRoom(rooms, target) {
     deadlines: [Infinity, Infinity],
     ready: [false, false],
     boost: [false, false],
+    nextCheer: [0, 0],
     ack: [0, 0],
     countdown: 0,
     idleUntil: performance.now() + idleMs,
@@ -38,10 +39,19 @@ function close(ws, message, type = 'error') {
   ws.close()
 }
 
+function sendBoth(sockets, message) {
+  const data = JSON.stringify(message)
+  for (const ws of sockets) {
+    if (ws?.readyState !== WebSocket.OPEN) continue
+    if (ws.bufferedAmount > 128 * 1024) ws.terminate()
+    else ws.send(data)
+  }
+}
+
 function broadcast(room) {
   // Send one identical snapshot. Seat credentials only travel in the private welcome.
   const { phase, target, ready, countdown, match, boost, ack, sockets } = room
-  const state = JSON.stringify({
+  sendBoth(sockets, {
     type: 'state',
     phase,
     target,
@@ -54,11 +64,14 @@ function broadcast(room) {
     ack,
     events: match.games.map((game) => game.events.splice(0)),
   })
-  for (const ws of sockets) {
-    if (ws?.readyState !== WebSocket.OPEN) continue
-    if (ws.bufferedAmount > 128 * 1024) ws.terminate()
-    else ws.send(state)
-  }
+}
+
+function cheer(room, seat, now) {
+  if (room.phase !== 'playing' || now < room.nextCheer[seat]) return
+  const { games } = room.match
+  if (!games[seat].outcome || games[1 - seat].outcome) return
+  room.nextCheer[seat] = now + 2000
+  sendBoth(room.sockets, { type: 'cheer', seat })
 }
 
 function stop(room, phase) {
@@ -104,11 +117,7 @@ function advance(room, now) {
       }
       continue
     }
-    match.games.forEach((game, n) => game.tick(stepMs / 1000, room.boost[n]))
-    match.time = match.games[0].time
-    if (match.games.some((game) => game.outcome)) {
-      const winner = roundWinner(match.games)
-      if (winner !== null) match.wins[winner]++
+    if (stepRound(match, stepMs / 1000, room.boost)) {
       stop(room, 'result')
       break
     }
@@ -124,6 +133,7 @@ function input(room, seat, { type, i, j, left, down, seq }) {
   room.ack[seat] = seq
   if (room.phase !== 'playing') return
   const game = room.match.games[seat]
+  if (game.outcome) return
   if (type === 'boost' && typeof down === 'boolean') room.boost[seat] = down
   if (!Number.isInteger(i) || i < 0 || i >= 16) return
   if (type === 'turn' && typeof left === 'boolean') game.turn(i, left)
@@ -209,6 +219,7 @@ export function attachRooms(server) {
       if (room.sockets[seat] !== ws) return
       if (data.type === 'leave') return finish(room, 'The other player left the room.')
       if (data.type === 'ready') return readyUp(room, seat)
+      if (data.type === 'cheer') return cheer(room, seat, now)
       if (data.type === 'pause' && active(room)) {
         stop(room, 'paused')
         return broadcast(room)
