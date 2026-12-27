@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { WebSocket } from 'ws'
 import { attachRooms } from '../server/rooms.mjs'
 import { Current } from '../src/current.js'
-import { newRound, roundWinner, stepRound } from '../src/round.js'
+import { canSabotage, newPowers, newRound, roundWinner, stepRound, usePower } from '../src/round.js'
 
 test('only completed rounds have a winner, independent of seat order', () => {
   const win = { outcome: 'win', elapsed: 20 }
@@ -73,6 +73,133 @@ test('a surviving player can run down the clock after a splash, and simultaneous
   const next = newRound(match)
   assert.equal(stepRound(next, 60), true)
   assert.deepEqual(next.wins, [0, 1])
+})
+
+function run(match, ticks, boosts = [false, false]) {
+  for (let n = 0; n < ticks; n++) stepRound(match, 0.02, boosts)
+}
+
+test('gold travels with its road and simultaneous pickups move it off the starting circuit', () => {
+  const match = newRound()
+  const [a, b] = match.games
+  assert.equal(match.powers.goldId, a.tiles[9].id)
+  assert.deepEqual(match.powers, newPowers(match.games))
+  run(match, 165)
+  assert.equal(match.powers.goldId, a.tiles[5].id)
+  run(match, 80)
+  assert.equal(match.powers.goldId, b.tiles[11].id)
+  assert.equal(match.powers.goldWinner, null)
+  assert.deepEqual(match.powers.charges, [0, 0])
+
+  const moved = newRound()
+  const player = moved.games[1]
+  player.move(10, 14)
+  player.move(9, 10)
+  assert.equal(moved.powers.goldId, player.tiles[10].id)
+  run(moved, 82)
+  assert.deepEqual(player.events.at(-1), { type: 'gold', index: 10 })
+  assert.equal(moved.powers.goldWinner, 1)
+  assert.equal(moved.powers.goldId, null)
+  run(moved, 100)
+  assert.deepEqual(moved.powers.charges, [0, 1])
+  assert.equal(player.events.filter((e) => e.type === 'gold').length, 1)
+  const next = newRound(moved)
+  assert.deepEqual(next.powers, newPowers(next.games))
+  next.games[0].tiles[9] = null
+  next.games[1].tiles[5].mask = 0
+  run(next, 1)
+  assert.equal(next.powers.goldId, next.games[0].tiles[11].id)
+})
+
+test('clearing a chain of three earns one charge even when earlier events are still queued', () => {
+  const match = newRound()
+  const [a] = match.games
+  a.events.push({ type: 'clear', amount: 3 }, { type: 'step', index: 9 })
+  run(match, 1)
+  assert.deepEqual(match.powers.charges, [0, 0])
+  a.move(9, 8)
+  a.move(5, 9)
+  a.move(4, 5)
+  a.turn(9, true)
+  run(match, 340)
+  assert.equal(a.cleared, 3)
+  assert.deepEqual(a.events.find((e) => e.type === 'clear' && !e.single && e.indices)?.indices, [5, 9, 10])
+  assert.equal(a.events.filter((e) => e.type === 'charge').length, 1)
+  assert.deepEqual(match.powers.charges, [1, 1])
+  assert.equal(match.powers.goldWinner, 1)
+})
+
+test('sabotage validates seat, charge, live rivals, stale targets and legal rotations', () => {
+  const match = newRound()
+  const [a, b] = match.games
+  const action = { type: 'sabotage', i: 5, id: b.tiles[5].id }
+  assert.equal(usePower(match, 0, action), false)
+  match.powers.charges[0] = 1
+  b.tiles[2].mask = 0
+  b.tiles[3].mask = 15
+  for (const i of [-1, 0.5, '5', 1, 2, 3, b.index, 16]) {
+    assert.equal(canSabotage(b, i), false)
+    assert.equal(usePower(match, 0, { ...action, i, id: b.tiles[i]?.id }), false)
+  }
+  for (const seat of [1, 2, '0', null]) assert.equal(usePower(match, seat, action), false)
+  assert.equal(usePower(match, 0, { ...action, id: 999 }), false)
+  assert.equal(canSabotage(b, 5), true)
+  assert.equal(usePower(match, 0, action), true)
+  assert.equal(b.tiles[5].mask, 12)
+  assert.equal(a.tiles[5].mask, 6)
+  assert.deepEqual(b.events, [{ type: 'sabotage', index: 5 }])
+  assert.equal(usePower(match, 0, action), false)
+  match.powers.charges = [1, 1]
+  b.outcome = 'splash'
+  assert.equal(usePower(match, 0, action), false)
+  assert.equal(usePower(match, 1, action), false)
+  assert.deepEqual(match.powers.charges, [1, 1])
+})
+
+test('a fallen bird can bridge a current gap once, keeping the next road and matching direction', () => {
+  const match = newRound()
+  const [a, b] = match.games
+  const rescue = { type: 'rescue' }
+  assert.equal(usePower(match, 0, rescue), false)
+  for (const game of match.games) game.move(10, 14)
+  run(match, 120, [true, false])
+  assert.equal(a.outcome, 'splash')
+  assert.equal(b.waiting, true)
+  const before = b.next
+  assert.equal(usePower(match, 0, rescue), true)
+  assert.equal(usePower(match, 0, rescue), false)
+  assert.deepEqual(match.powers.rescue, [true, false])
+  assert.deepEqual(match.powers.bridge, [false, false])
+  assert.deepEqual(b.events.slice(-2), [{ type: 'rescue' }, { type: 'bridge', index: 10 }])
+  assert.equal(b.waiting, false)
+  assert.equal(b.tiles[10].mask, 5)
+  assert.equal(b.next, before)
+  assert.doesNotThrow(() => Current.restore(JSON.parse(JSON.stringify(b))))
+  run(match, 120)
+  assert.equal(b.index, 14)
+  assert.equal(b.cleared, 2)
+  assert.equal(match.powers.charges[1], 0)
+})
+
+test('a banked bridge waits through a boundary warning and covers the next in-board gap', () => {
+  const match = newRound()
+  const [a, b] = match.games
+  a.move(6, 7)
+  a.turn(7, true)
+  b.move(10, 14)
+  run(match, 120, [false, true])
+  assert.equal(a.waiting, true)
+  assert.equal(a.ahead, -1)
+  assert.equal(usePower(match, 1, { type: 'rescue' }), true)
+  run(match, 5)
+  assert.equal(match.powers.bridge[0], true)
+  assert.equal(a.tiles[-1], undefined)
+  a.turn(7)
+  run(match, 1)
+  assert.equal(match.powers.bridge[0], false)
+  assert.equal(a.index, 6)
+  assert.ok(a.tiles[6].mask & 2)
+  assert.equal(a.waiting, false)
 })
 
 // Use real WebSocket connections and a controlled game clock. A ping after
@@ -216,6 +343,81 @@ test(
     assert.equal(final.match.games[0].outcome, 'splash')
     assert.deepEqual(final.match.wins, [1, 0])
     assert.deepEqual((await start()).match.wins, [0, 0])
+  },
+)
+
+test(
+  'gold and a valid sabotage reach both phones immediately, without spending twice or changing input acks',
+  { timeout: 5000 },
+  async (t) => {
+    const { hostPhone, guest, start, advance } = await fixture(t)
+    const initial = await start()
+    const twist = { type: 'sabotage', i: 5, id: initial.match.games[1].tiles[5].id }
+    await hostPhone.send({ type: 'boost', down: true, seq: 1 })
+    advance(1040)
+    for (const phone of [hostPhone, guest]) {
+      const gold = await phone.read((m) => m.match.powers.goldWinner === 0)
+      assert.deepEqual(gold.match.powers.charges, [1, 0])
+      assert.deepEqual(gold.events[0].at(-1), { type: 'gold', index: 9 })
+    }
+    await guest.send({ ...twist, seat: 0 })
+    await hostPhone.send({ ...twist, id: -1 }, twist, twist)
+    const state = await guest.read()
+    assert.deepEqual(await hostPhone.read(), state)
+    assert.deepEqual(state.ack, [1, 0])
+    assert.deepEqual(state.match.powers.charges, [0, 0])
+    assert.deepEqual(state.events, [[], [{ type: 'sabotage', index: 5 }]])
+    assert.equal(state.match.games[1].tiles[5].mask, 12)
+    advance(80)
+    const later = await guest.read()
+    assert.deepEqual(later.events, [[], []])
+    assert.ok(later.match.time < state.match.time)
+  },
+)
+
+test(
+  'emotes use separate cooldowns from cheers and a queued rescue triggers at the next warning',
+  { timeout: 5000 },
+  async (t) => {
+    const { hostPhone, guest, start, advance } = await fixture(t)
+    await start()
+    await hostPhone.send({ type: 'emote', mood: 'unknown' }, { type: 'emote', mood: 'laugh', seat: 1 })
+    await guest.send(
+      { type: 'emote', mood: 'shock' },
+      { type: 'emote', mood: 'party' },
+      { type: 'move', i: 10, j: 14, seq: 1 },
+      { type: 'boost', down: true, seq: 2 },
+    )
+    advance(1920)
+    await hostPhone.send({ type: 'emote', mood: 'shock' })
+    advance(480)
+    for (const phone of [hostPhone, guest]) {
+      assert.deepEqual(await phone.read(), { type: 'emote', mood: 'laugh', seat: 0 })
+      assert.deepEqual(await phone.read(), { type: 'emote', mood: 'shock', seat: 1 })
+      const first = await phone.read((m) => m.type === 'emote' || m.match.games[1].outcome)
+      assert.equal(first.match.games[1].outcome, 'splash')
+    }
+    await guest.send(
+      { type: 'emote', mood: 'party' },
+      { type: 'cheer' },
+      { type: 'rescue' },
+      { type: 'rescue' },
+    )
+    for (const phone of [hostPhone, guest]) {
+      assert.deepEqual(await phone.read(), { type: 'emote', mood: 'party', seat: 1 })
+      assert.deepEqual(await phone.read(), { type: 'cheer', seat: 1 })
+      const pending = await phone.read()
+      assert.deepEqual(pending.events[0], [{ type: 'rescue' }])
+      assert.deepEqual(pending.match.powers.bridge, [true, false])
+    }
+    await hostPhone.send({ type: 'move', i: 9, j: 8, seq: 1 })
+    advance(880)
+    const rescued = (m) => !m.match.powers.bridge[0]
+    const covered = await guest.read(rescued)
+    assert.deepEqual(await hostPhone.read(rescued), covered)
+    assert.deepEqual(covered.match.powers.rescue, [false, true])
+    assert.ok(covered.match.games[0].tiles[9].mask & 2)
+    assert.ok(covered.events[0].some((e) => e.type === 'bridge' && e.index === 9))
   },
 )
 

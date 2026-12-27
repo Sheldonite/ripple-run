@@ -4546,3 +4546,366 @@ kbd {
     width: 6.4em;
   }
 }
+
+/* The tray belongs to the phone's player, even when the boards trade places. */
+.vs-status,
+.vs-buttons {
+  position: relative;
+}
+#duel .vs-buttons [hidden] {
+  display: none !important;
+}
+.vs-buttons {
+  gap: 0.4em;
+}
+.vs-action {
+  flex-direction: column;
+  width: 3.85em;
+  height: 3.35em;
+  gap: 0.08em;
+  background: linear-gradient(#20c9eb, #1268bf);
+  border: 0.13em solid #092861;
+  box-shadow:
+    inset 0 0.12em #caffff,
+    0 0.14em #092861;
+  border-radius: 0.95em;
+  text-shadow: 0 0.09em #043b84;
+}
+.vs-action span {
+  font-size: 0.76em;
+  line-height: 1.1;
+}
+.vs-power-art,
+.vs-emote-art {
+  width: 1.8em;
+  height: 1.8em;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.vs-sabotage {
+  background: linear-gradient(#b866fb, #7131cd);
+  box-shadow:
+    inset 0 0.12em #ecc5ff,
+    0 0.14em #341147;
+  text-shadow: 0 0.09em #482064;
+}
+.vs-sabotage[aria-pressed='true'] {
+  background: linear-gradient(#ff7863, #c61d58);
+}
+.vs-rescue {
+  background: linear-gradient(#33dcab, #0d8b79);
+  box-shadow:
+    inset 0 0.12em #c0ffe9,
+    0 0.14em #0e3d61;
+}
+.vs-charges {
+  position: absolute;
+  top: -0.24em;
+  right: -0.28em;
+  padding: 0 0.18em;
+  color: #2a1c57;
+  background: #ffdd40;
+  text-shadow: none;
+  font:
+    900 0.83em/1.2 Fredoka,
+    sans-serif;
+  min-width: 1.5em;
+  border: 0.15em solid #231b52;
+  border-radius: 1em;
+}
+#duel .vs-action:disabled {
+  background: #3d548e;
+  color: #e4f1ff;
+  opacity: 1;
+  filter: saturate(0.56);
+}
+.vs-action:disabled .vs-charges {
+  background: #d6e0ff;
+}
+.vs-action:active:not(:disabled),
+.vs-mood:active {
+  transform: translateY(0.12em);
+  filter: brightness(1.15);
+}
+.retro #duel .vs-action {
+  border: solid transparent;
+  border-width: 0.2em 0.2em 0.35em;
+  border-image: var(--key) 2 2 4 / 0.2em 0.2em 0.35em stretch;
+  background-origin: border-box;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: 0 2px #1a174a;
+}
+.retro .vs-emotes {
+  background: linear-gradient(#42cdff 0 48%, #0988d8 0);
+}
+.retro .vs-sabotage {
+  background: linear-gradient(#c486ff 0 48%, #8039d8 0);
+}
+.retro .vs-sabotage[aria-pressed='true'] {
+  background: linear-gradient(#ff8c75 0 48%, #de3253 0);
+}
+.retro .vs-rescue {
+  background: linear-gradient(#34dcae 0 48%, #0c9c82 0);
+}
+.retro #duel .vs-action:disabled {
+  background: linear-gradient(#6675a1 0 48%, #41538b 0) border-box;
+}
+.vs-reactions {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: #0b2356;
+  border-radius: 0.6em;
+  align-items: center;
+  justify-content: space-evenly;
+  box-shadow:
+    0 0 0 0.14em #9aeaff,
+    0 0.17em 0.15em #051c48;
+}
+.vs-mood {
+  flex-direction: column;
+  gap: 0.27em;
+  flex: 1;
+  height: 100%;
+}
+.vs-mood .vs-emote-art {
+  width: 2.64em;
+  height: 2.64em;
+}
+.vs-mood span {
+  display: none;
+}
+.vs-close-moods {
+  font: 700 1.55em/1 sans-serif;
+  width: 1.6em;
+  height: 1.8em;
+  color: #aeefff;
+}
+.vs-emoji,
+.vs-notice,
+.vs-bridge-icon,
+.vs-flash {
+  pointer-events: none;
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.vs-notice {
+  width: 100%;
+  min-height: 100%;
+  padding: 0.25em;
+  background: #29235a;
+  color: #ffe883;
+  border: 0.14em solid #ffe161;
+  text-align: center;
+  border-radius: 0.6em;
+}
+.vs-emoji {
+  z-index: 9;
+  border: 0.14em solid #17255d;
+  background: white;
+  border-radius: 50%;
+  width: 3.1em;
+  height: 3.1em;
+  box-shadow: 0 0.14em #06194370;
+  animation: vs-pop 0.24s ease-out;
+}
+.vs-emoji .vs-emote-art,
+.vs-flash .vs-power-art {
+  width: 100%;
+  height: 100%;
+}
+.vs-status:has(.vs-emoji) .vs-notice,
+.vs-danger .vs-notice {
+  visibility: hidden;
+}
+.vs-bridge-icon {
+  left: 50%;
+  z-index: 8;
+  background: #072855;
+  border-radius: 0.5em;
+  filter: drop-shadow(0 0.08em #093957);
+}
+.vs-status:has(.vs-notice) .vs-bridge-icon {
+  left: 90%;
+  background: transparent;
+}
+.vs-flash {
+  width: 74%;
+  height: 74%;
+  animation: vs-pop 0.28s ease-out;
+  filter: drop-shadow(0 0.1em 0.08em #331544);
+}
+@keyframes vs-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.3) rotate(-15deg);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.14) rotate(6deg);
+  }
+}
+.vs-gold .raft {
+  box-shadow:
+    inset 0 0 0 0.14em #ffeb45,
+    inset 0 0 0.32em 0.16em #ffb712;
+  border-radius: inherit;
+}
+.vs-gold .vs-power-art {
+  position: absolute;
+  width: 58%;
+  height: 58%;
+  top: -4%;
+  right: -4%;
+  filter: drop-shadow(0 0.08em 0.04em #713c08);
+  animation: vs-shine 0.85s ease-in-out alternate infinite;
+}
+@keyframes vs-shine {
+  to {
+    transform: translateY(-8%) rotate(8deg);
+    filter: brightness(1.16) drop-shadow(0 0.04em 0.1em #fff7a8);
+  }
+}
+
+#duel .vs-board.vs-aim,
+.vs-map {
+  pointer-events: auto;
+  background: #31155c;
+  box-shadow:
+    0 0 0 0.2em #ffed75,
+    0 0 0 0.34em #6622a1;
+}
+.vs-map {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  z-index: 10;
+}
+.vs-aim .tile:not(.vs-target),
+.vs-map .vs-pick:disabled {
+  filter: brightness(0.52) saturate(0.55);
+}
+.vs-aim .vs-target::after,
+.vs-pick:enabled::after {
+  position: absolute;
+  content: '';
+  inset: 2%;
+  border: 0.18em solid #fff;
+  box-shadow: inset 0 0 0 0.12em #ff396d;
+  pointer-events: none;
+  border-radius: inherit;
+}
+@media (min-aspect-ratio: 1/1) {
+  #duel .vs-player:not(.vs-mini) .vs-preview {
+    flex-direction: column;
+    padding: 0.14em;
+    width: 3.5em;
+    font-size: 0.82em;
+    gap: 0.08em;
+  }
+  #duel .vs-buttons :is(.vs-boost, #vsCheer) {
+    width: 4em;
+    height: 3.15em;
+    flex-direction: column;
+    gap: 0.09em;
+    border-radius: 0.85em;
+  }
+  #duel .vs-buttons :is(.vs-boost, #vsCheer) span {
+    font-size: 0.89em;
+  }
+  .vs-action {
+    width: 3.55em;
+    height: 3.25em;
+  }
+  .vs-sabotage,
+  .vs-rescue {
+    width: 4.25em;
+  }
+}
+@media (max-aspect-ratio: 999/1000) {
+  #duel:not([data-seat]) .vs-reactions {
+    flex-direction: column;
+  }
+  #duel:not([data-seat]) .vs-mood {
+    width: 100%;
+    height: auto;
+  }
+  #duel:not([data-seat]) .vs-buttons :is(.vs-boost, #vsCheer) {
+    height: 3.55em;
+    width: 3.85em;
+  }
+  #duel:not([data-seat]) .vs-next {
+    width: 2.25em;
+    height: 2.25em;
+  }
+  #duel[data-seat] {
+    font-size: min(5.55vw, 2.41vh, 30px);
+    font-size: min(5.55cqw, 2.41cqh, 30px);
+  }
+  #duel .vs-main {
+    grid-template-rows: 2.18em 16em 6.1em;
+  }
+  #duel .vs-main .vs-buttons {
+    display: grid;
+    grid-template: 2.8em 2.8em / 6.6em 8.8em;
+    gap: 0.5em 0.6em;
+    padding: 0;
+  }
+  #duel .vs-main .vs-preview {
+    grid-area: 1/1;
+    width: auto;
+    height: 2.72em;
+  }
+  #duel .vs-main .vs-next {
+    width: 2.3em;
+    height: 2.3em;
+  }
+  #duel .vs-main .vs-buttons :is(.vs-boost, #vsCheer) {
+    grid-area: 1/2;
+    width: 100%;
+    height: 2.68em;
+  }
+  .vs-main .vs-action {
+    grid-area: 2/2;
+    width: 100%;
+    height: 2.72em;
+    flex-direction: row;
+    gap: 0.26em;
+    border-radius: 1.6em;
+  }
+  .vs-main .vs-action span {
+    font-size: 0.94em;
+  }
+  .vs-main .vs-emotes {
+    grid-column: 1;
+  }
+  .vs-main .vs-emotes.vs-wide {
+    grid-column: 1/-1;
+  }
+  .vs-main .vs-charges {
+    position: static;
+    font-size: 0.84em;
+  }
+  .vs-main .vs-mood span {
+    display: block;
+    font-size: 0.67em;
+  }
+  .vs-mini .vs-notice {
+    width: 100%;
+    min-height: 100%;
+    line-height: 1.18;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vs-emoji,
+  .vs-flash,
+  .vs-gold .vs-power-art {
+    animation: none;
+  }
+}

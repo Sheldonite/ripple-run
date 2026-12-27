@@ -8,6 +8,11 @@ Both players tap **Ready**. Your board is the larger one in portrait. The smalle
 
 When your bird reaches the ring or falls, your phone follows your rival’s board. Tap **Cheer!** to send a heart and a chirp. The round score appears after both birds finish or the 60-second clock expires.
 
+- **Golden towel**. Be the first bird to cross the road carrying the towel to earn one Sabotage. If both birds get there together, the towel moves to another road.
+- **Sabotage**. Clearing three or more matching roads at once also earns a use. While both birds are running, tap Sabotage and choose a highlighted rival road to turn it clockwise. On one screen, pick from the copy that appears on your side.
+- **Rescue**. After a splash, tap Rescue once to bridge the next stretch of open water in your rival’s path. It works during a gap warning too. A bridge can’t extend past the edge of the board.
+- **Emotes**. Tap Emotes to laugh, look shocked, get angry or celebrate. Both players can react while playing or watching.
+
 The host sets the number of wins in Options. Online scores stay in the room, separate from local saves. Leaving ends the room. Rooms also close when the server restarts or after ten minutes of inactivity between rounds.
 
 ## Run the game server

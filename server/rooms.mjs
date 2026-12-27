@@ -1,6 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto'
 import { WebSocket, WebSocketServer } from 'ws'
-import { newRound, stepRound } from '../src/round.js'
+import { newRound, stepRound, usePower } from '../src/round.js'
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 const roomLimit = 64
@@ -25,6 +25,7 @@ function createRoom(rooms, target) {
     ready: [false, false],
     boost: [false, false],
     nextCheer: [0, 0],
+    nextEmote: [0, 0],
     ack: [0, 0],
     countdown: 0,
     idleUntil: performance.now() + idleMs,
@@ -72,6 +73,13 @@ function cheer(room, seat, now) {
   if (!games[seat].outcome || games[1 - seat].outcome) return
   room.nextCheer[seat] = now + 2000
   sendBoth(room.sockets, { type: 'cheer', seat })
+}
+
+function emote(room, seat, now, mood) {
+  if (room.phase !== 'playing' || now < room.nextEmote[seat]) return
+  if (!['laugh', 'shock', 'angry', 'party'].includes(mood)) return
+  room.nextEmote[seat] = now + 2000
+  sendBoth(room.sockets, { type: 'emote', seat, mood })
 }
 
 function stop(room, phase) {
@@ -220,6 +228,11 @@ export function attachRooms(server) {
       if (data.type === 'leave') return finish(room, 'The other player left the room.')
       if (data.type === 'ready') return readyUp(room, seat)
       if (data.type === 'cheer') return cheer(room, seat, now)
+      if (data.type === 'emote') return emote(room, seat, now, data.mood)
+      if (data.type === 'rescue' || data.type === 'sabotage') {
+        if (room.phase === 'playing' && usePower(room.match, seat, data)) broadcast(room)
+        return
+      }
       if (data.type === 'pause' && active(room)) {
         stop(room, 'paused')
         return broadcast(room)
